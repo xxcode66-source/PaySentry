@@ -38,7 +38,7 @@ Banks solved "am I paying the right account?" years ago with **Confirmation of P
 2. **PaymentGuard** — every payment runs the CoP check first. `FULL MATCH` proceeds, `CLOSE MATCH` warns, `NO MATCH` / `NOT FOUND` **revert the transaction on-chain** before any token moves.
 3. **Bounded agent sessions** — give an AI agent a scoped session (per-tx limit, lifetime cap, expiry, instant revocation). Limits are enforced by the contract at execution time, not by the agent's code. Agents are **always enforced** — the guard physically cannot execute a mismatched payment.
 
-Every check, execution and blocked attempt emits events → a permanent, verifiable audit trail with zero backend and zero databases. **The chain is the database.**
+Every check and executed payment emits events → a permanent, verifiable audit trail with zero backend and zero databases. **The chain is the database.** (One exception, see [Known limitations](#️-known-limitations--honest-scope): in Enforce mode a blocked payment reverts, and a revert wipes that call's logs, so blocked attempts leave no event in the trail — the failed transaction itself is still on-chain by hash.)
 
 ---
 
@@ -46,14 +46,13 @@ Every check, execution and blocked attempt emits events → a permanent, verifia
 
 | Criterion (weight) | How PaySentry addresses it |
 |---|---|
-| **Innovation & originality (20)** | First trustless Confirmation-of-Payee for agent payments. Federated verifier attestations instead of a centralized name service. The on-chain revert-as-audit-evidence pattern (a *blocked payment is itself fraud evidence*) is novel. |
-| **Technical quality & platform integration (15)** | Zero-dependency Solidity (no OZ import risk), bounded-gas matching (64-char cap, two-row Levenshtein), reentrancy guards, custom errors, least-privilege sessions enforced at the EntryPoint-equivalent execution layer, 28 Foundry tests incl. a fuzz test on the matcher. |
-| **UX & presentation (15)** | Live predicted-verdict chips as you type (client-side mirror of the contract logic), animated verdict cards, plain-language error toasts, wrong-network prompts, mobile-responsive dark UI with a 3D particle hero. |
+| **Innovation & originality (20)** | First trustless Confirmation-of-Payee for agent payments. Federated verifier attestations instead of a centralized name service. |
+| **Technical quality & platform integration (15)** | Zero-dependency Solidity (no OZ import risk), bounded-gas matching (64-char cap, two-row Levenshtein), reentrancy guards, custom errors, least-privilege sessions enforced at the execution layer, 28 Foundry tests incl. a fuzz test on the matcher. |
+| **UX & presentation (15)** | Live predicted-verdict chips as you type (client-side mirror of the contract logic), animated verdict cards, plain-language error toasts, wrong-network prompts, mobile-responsive light UI (warm white + wood brown) with the robot-cat mascot drifting in the hero background. |
 | **Real-world utility (15)** | Mirrors UK/EU CoP semantics that banks already run; targets APP-fraud / invoice-redirect scams and prompt-injected agent payments. Realistic merchant + agent workflow; contracts are a drop-in guard for any checkout or invoice flow. |
 | **Safety, trust & controls (15)** | Warn vs Enforce modes, agents always enforced, hard per-tx + lifetime caps, session expiry, instant revocation, no custodied funds (`transferFrom` straight payer→payee), full on-chain audit trail, no key material anywhere. |
 | **Demo clear & well-structured (10)** | A 6-step in-app guided demo (`/demo`) plus a scripted agent CLI (`scripts/agent.mjs`) that first *self-aborts* on a mismatch — then shows the guard reverting a forced attempt. Every step ends with an explorer link. |
-| **Documentation (10)** | This README: architecture diagram, per-contract spec, turnkey deploy steps, agent usage, known limitations, roadmap. |
-| **Ecosystem contribution (10)** | MIT-licensed, dependency-free contracts designed for reuse (any checkout/invoice/agent flow can integrate `checkPayee` + `executeGuarded`). Reusable agent CLI. Actionable platform feedback in the docs. |
+| **Documentation (10)** | This README: architecture diagram, per-contract spec, turnkey deploy steps, agent usage, known limitations, roadmap — plus an in-app docs page (`/docs`). |
 
 ---
 
@@ -111,11 +110,15 @@ paysentry/
 └── app/                        # Next.js 14 + wagmi v2 + RainbowKit + R3F + framer-motion
     ├── src/lib/web3/           # chain config, ABIs, addresses, providers
     ├── src/lib/cop/simulate.ts # TS mirror of the on-chain matcher (live predictions)
-    ├── src/components/         # landing (3D hero), dashboard panels, demo wizard
+    ├── src/components/         # landing (mascot hero + dimmed 3D globe), dashboard panels, demo wizard
     └── scripts/agent.mjs       # the autonomous-agent CLI
 └── sdk/                        # paysentry-sdk — drop-in CoP guard (pure viem)
     ├── src/index.ts            # guardPay, checkPayee, createAgentSession, …
     └── README.md               # usage + API reference
+└── mcp-server/                 # MCP server (stdio) — 7 tools, read-only + gated write
+    ├── src/                    # server bootstrap, tool handlers, chain + audit logic
+    ├── test/stdio-test.mjs     # minimal MCP stdio test client
+    └── USAGE.md                # how to run + tool list
 ```
 
 ---
@@ -191,7 +194,7 @@ Open **`/demo`** in the app — a 6-step guided flow with copy-paste commands:
 3. **Attest** — the verifier endorses it → identity level becomes **ATTESTED**.
 4. **Verify** — a `FULL MATCH` verdict… then a one-character typo drops it to `CLOSE MATCH`.
 5. **Agent session** — bounded session (e.g. max 5 tUSD8/tx, 50 total, 7 days). Run the agent: it pre-flight-checks the payee, sees `FULL MATCH`, pays — receipt lands on-chain.
-6. **The scam attempt** — same command with an impostor name. The agent *self-aborts*; with `--force` the guard **reverts the transaction on-chain**. Open the Audit tab: the blocked attempt is permanent public evidence.
+6. **The scam attempt** — same command with an impostor name. The agent *self-aborts*; with `--force` the guard **reverts the transaction on-chain**. The failed transaction is visible by hash in the explorer — note it leaves no event in the Audit tab, because a revert wipes that call's logs (see [Known limitations](#️-known-limitations--honest-scope)).
 
 > 📋 A condensed, judge-facing runbook with exact commands, one-liners and backup
 > talking points is in **[`docs/demo-cheatsheet.md`](docs/demo-cheatsheet.md)**.
@@ -204,10 +207,12 @@ Open **`/demo`** in the app — a 6-step guided flow with copy-paste commands:
 - **Session limits are on-chain** — per-tx, lifetime cap, expiry and revocation are checked in `agentPay` *before* the token transfer, enforced by the contract regardless of agent behavior.
 - **Agents cannot bypass the check** — there is no non-guarded path through `PaymentGuard`.
 - **Bounded gas** — names are capped at 64 normalized chars; worst-case matcher cost is a few hundred kGas (measured in tests).
-- **Every attempt is auditable** — `GuardCheck` fires for *every* check (even in Warn mode and even when blocked), `PaymentBlocked` / `AgentPaymentBlocked` record failures permanently.
+- **Every completed check is auditable** — `GuardCheck` fires for every check that completes (even in Warn mode), `PaymentExecuted` records successes permanently. In Enforce mode a blocked payment reverts, which wipes that call's logs — so blocked attempts are *not* recorded in the on-chain audit trail (see [Known limitations](#️-known-limitations--honest-scope)).
 
 ## ⚠️ Known limitations & honest scope
 
+- **Blocked payments leave no audit-trail record.** In Enforce mode the guard emits `PaymentBlocked` / `AgentPaymentBlocked` and then reverts — and a revert wipes all logs of that call. The live "Blocked: 0" count is structural, not proof that nothing was ever blocked. The failed transaction itself remains on-chain by hash.
+- **Live usage is still thin.** As of 28 Nov 2026 the audit trail holds 38 events (3 checks, 3 payments, 32 registry); there are 0 attestations and no agent session has ever been created on-chain. Session guarantees rest on the Foundry suite only.
 - The verifier set is deployed-managed today — a real deployment would add verifier onboarding, staking/slash for attestations, and multi-party quorum.
 - Matching is ASCII-only and English-style; i18n normalization (Unicode folding, transliteration) is roadmap.
 - `checkPayee` compares against self-claimed + attested names; there is no KYC gate — trust derives from *who attests*, which is the point of the federated model.

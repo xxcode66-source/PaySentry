@@ -21,6 +21,7 @@ const LINKS = [
   { href: "/#how", label: "How it works" },
   { href: "/#features", label: "Features" },
   { href: "/#qday", label: "QDay" },
+  { href: "/docs", label: "Docs" },
   { href: "/demo", label: "Guided demo" },
 ];
 

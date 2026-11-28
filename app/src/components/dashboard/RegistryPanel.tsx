@@ -1,6 +1,6 @@
 "use client";
 
-import { Fingerprint, ShieldCheck, Users } from "lucide-react";
+import { AlertTriangle, Fingerprint, ShieldCheck, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   useAccount,
@@ -144,6 +144,14 @@ export function RegistryPanel({ prefill }: { prefill?: string }) {
                 placeholder='Your Name here'
                 className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3 py-2.5 text-sm text-ink placeholder-[#97836a] outline-none focus:border-neon-caramel/60"
               />
+              <p className="mt-2 flex items-start gap-2 rounded-lg border border-neon-caramel/30 bg-neon-caramel/10 px-3 py-2 text-[11px] leading-relaxed text-[#6b543a]">
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neon-caramel" />
+                <span>
+                  Your display name is <strong>public and permanent</strong> — it lives on-chain,
+                  visible to everyone, and can&apos;t be deleted. Don&apos;t use your full legal
+                  name, phone number, email, or ID number; use a public handle instead.
+                </span>
+              </p>
               <Button
                 className="mt-3"
                 disabled={!myName.trim()}

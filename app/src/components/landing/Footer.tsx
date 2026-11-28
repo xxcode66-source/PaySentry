@@ -20,6 +20,7 @@ const COLS: { title: string; links: { label: string; href: string; external?: bo
   {
     title: "Resources",
     links: [
+      { label: "Documentation", href: "/docs" },
       { label: "Block explorer", href: EXPLORER_URL, external: true },
       { label: "QDay docs", href: "https://wiki.qday.info", external: true },
       { label: "Testnet faucet", href: "https://faucet.qday.info/en", external: true },
