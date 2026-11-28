@@ -371,7 +371,13 @@ export function SDKSection() {
         </Reveal>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-5">
-          <Reveal className="lg:col-span-2">
+          {/* min-w-0 on both grid items: without it the implicit `auto`
+              column sizes to the widest content — the <pre> below is ~407px
+              (longest line + padding) on a 358px phone viewport — and the
+              grid blows out past the right edge, making the landing page
+              scroll horizontally at ~390px. The <pre> still scrolls
+              internally via overflow-x-auto. */}
+          <Reveal className="min-w-0 lg:col-span-2">
             <div className="glass flex h-full flex-col justify-between rounded-2xl p-6">
               <div>
                 <h3 className="font-display text-lg font-semibold text-ink">What you get</h3>
@@ -400,7 +406,7 @@ export function SDKSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="lg:col-span-3">
+          <Reveal delay={0.1} className="min-w-0 lg:col-span-3">
             <div className="overflow-hidden rounded-2xl border border-stone-900/10 bg-[#f3ead9]">
               <div className="flex items-center gap-1.5 border-b border-stone-900/10 px-4 py-3">
                 <span className="h-2.5 w-2.5 rounded-full bg-neon-red/70" />

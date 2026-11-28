@@ -21,11 +21,13 @@ export function Hero() {
         <HeroScene />
       </div>
       {/* mascot in the background, right side, vertically centered so the
-          whole character is visible in the first viewport — hidden on phones
-          (it would cover the centered headline) and smaller at md so it
-          never crowds the text column */}
+          whole character is visible in the first viewport — hidden below lg:
+          at tablet widths the centered text column spans nearly the full
+          viewport, so the mascot would sit on top of the paragraph and the
+          buttons (the word "blocked" even landed on its dark visor); from lg
+          there is room for it beside the text column */}
       <div
-        className="pointer-events-none absolute right-2 top-1/2 z-0 hidden -translate-y-1/2 md:block"
+        className="pointer-events-none absolute right-2 top-1/2 z-0 hidden -translate-y-1/2 lg:block"
         aria-hidden
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
