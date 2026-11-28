@@ -16,6 +16,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Phones: every text input gets a 44px tap target. Desktop sizing is
+   untouched (the rule only applies below the sm breakpoint) and no
+   component markup changes — the panels use raw <input> elements. */
+@media (max-width: 639px) {
+  input {
+    min-height: 44px;
+  }
+}
+
 ::selection {
   background: rgba(232, 168, 92, 0.35);
   color: #f1f5f9;

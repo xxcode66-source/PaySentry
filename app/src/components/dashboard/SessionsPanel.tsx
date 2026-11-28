@@ -180,7 +180,7 @@ export function SessionsPanel() {
                         setCapTotal(p.cap);
                         setDays(p.d);
                       }}
-                      className={`rounded-full border px-3 py-1.5 text-[11px] font-medium transition ${
+                      className={`rounded-full border px-3 py-2 text-[11px] font-medium transition ${
                         active
                           ? "border-neon-caramel/60 bg-neon-caramel/10 text-neon-caramel"
                           : "border-stone-900/10 bg-stone-900/[0.03] text-[#7d6a52] hover:border-stone-900/25 hover:text-ink"
@@ -316,8 +316,8 @@ function SessionCard({ id }: { id: bigint }) {
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <RevokeButton id={id} />
-        <span className="inline-flex items-center gap-1.5 rounded-lg border border-stone-900/10 bg-stone-900/5 px-2.5 py-1.5 font-mono text-[10px] text-[#7d6a52]">
-          <Terminal className="h-3 w-3" /> {cmd.slice(0, 48)}…
+        <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-lg border border-stone-900/10 bg-stone-900/5 px-2.5 py-1.5 font-mono text-[10px] text-[#7d6a52]">
+          <Terminal className="h-3 w-3 shrink-0" /> <span className="min-w-0 break-all">{cmd.slice(0, 48)}…</span>
         </span>
         <CopyButton text={cmd} label="Copy agent cmd" />
       </div>

@@ -113,14 +113,14 @@ export function HomePanel() {
                       <p className="font-display text-2xl font-semibold leading-tight text-ink">
                         {displayName}
                       </p>
-                      <p className="mt-0.5 font-mono text-xs text-[#7d6a52]">{addr}</p>
+                      <p className="mt-0.5 break-all font-mono text-xs text-[#7d6a52]">{addr}</p>
                     </>
                   ) : (
                     <>
                       <p className="font-display text-2xl font-semibold leading-tight text-ink">
                         Not registered
                       </p>
-                      <p className="mt-0.5 font-mono text-xs text-[#7d6a52]">{addr}</p>
+                      <p className="mt-0.5 break-all font-mono text-xs text-[#7d6a52]">{addr}</p>
                     </>
                   )
                 ) : (

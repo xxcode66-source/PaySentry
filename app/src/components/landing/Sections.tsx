@@ -209,17 +209,17 @@ function FlowNode({
 
 function FlowArrow({ verdict }: { verdict?: boolean }) {
   return (
-    <div className="flex shrink-0 items-center justify-center md:px-2">
+    <div className="flex shrink-0 items-center justify-center py-1 md:px-2 md:py-0">
       <motion.div
-        className={`h-px w-10 ${verdict ? "bg-neon-caramel/60" : "bg-stone-900/20"} relative md:w-16`}
+        className={`relative h-10 w-px ${verdict ? "bg-neon-caramel/60" : "bg-stone-900/20"} md:h-px md:w-16`}
         animate={verdict ? { opacity: [0.4, 1, 0.4] } : {}}
         transition={{ repeat: Infinity, duration: 2.4 }}
         aria-hidden
       >
         <span
-          className={`absolute -top-[3px] right-0 h-[7px] w-[7px] rotate-45 border-r border-t ${
+          className={`absolute bottom-0 left-1/2 h-[7px] w-[7px] -translate-x-1/2 rotate-[135deg] border-r border-t ${
             verdict ? "border-neon-caramel" : "border-stone-900/30"
-          }`}
+          } md:bottom-auto md:left-auto md:right-0 md:top-1/2 md:-translate-x-0 md:-translate-y-1/2 md:rotate-45`}
         />
       </motion.div>
     </div>

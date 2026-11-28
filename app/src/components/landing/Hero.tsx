@@ -21,16 +21,18 @@ export function Hero() {
         <HeroScene />
       </div>
       {/* mascot in the background, right side, vertically centered so the
-          whole character is visible in the first viewport */}
+          whole character is visible in the first viewport — hidden on phones
+          (it would cover the centered headline) and smaller at md so it
+          never crowds the text column */}
       <div
-        className="pointer-events-none absolute right-2 top-1/2 z-0 hidden -translate-y-1/2 sm:block"
+        className="pointer-events-none absolute right-2 top-1/2 z-0 hidden -translate-y-1/2 md:block"
         aria-hidden
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/mascot-bg.png"
           alt=""
-          className="animate-mascot-drift h-auto w-[300px] opacity-80 lg:w-[360px]"
+          className="animate-mascot-drift h-auto w-[260px] opacity-80 lg:w-[360px]"
         />
       </div>
       {/* light scrim behind the text column only — strong enough to calm the
@@ -44,9 +46,9 @@ export function Hero() {
         aria-hidden
       />
 
-      <Stagger className="relative z-10 mx-auto w-full max-w-6xl px-4 py-28 sm:px-6">
+      <Stagger className="relative z-10 mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 sm:py-28">
         <StaggerItem className="flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-neon-caramel/40 bg-neon-caramel/10 px-4 py-1.5 text-xs font-medium text-neon-caramel">
+          <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-neon-caramel/40 bg-neon-caramel/10 px-4 py-1.5 text-center text-xs font-medium text-neon-caramel">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon-caramel opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-neon-caramel" />
@@ -70,26 +72,26 @@ export function Hero() {
           </p>
         </StaggerItem>
 
-        <StaggerItem className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <Link href="/dashboard">
+        <StaggerItem className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+          <Link href="/dashboard" className="w-full sm:w-auto">
             <motion.span
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-neon-caramel to-neon-caramel px-7 py-3.5 font-semibold text-ink shadow-glow-caramel transition hover:brightness-110"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neon-caramel to-neon-caramel px-7 py-3.5 font-semibold text-ink shadow-glow-caramel transition hover:brightness-110 sm:inline-flex sm:w-auto"
             >
               Launch dashboard <ArrowRight className="h-4 w-4" />
             </motion.span>
           </Link>
-          <Link href="/demo">
+          <Link href="/demo" className="w-full sm:w-auto">
             <motion.span
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 rounded-xl border border-stone-900/15 px-7 py-3.5 font-medium text-ink transition hover:border-neon-caramel/60 hover:text-neon-caramel"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-stone-900/15 px-7 py-3.5 font-medium text-ink transition hover:border-neon-caramel/60 hover:text-neon-caramel sm:inline-flex sm:w-auto"
             >
               <PlayCircle className="h-4 w-4" /> Guided demo flow
             </motion.span>
           </Link>
         </StaggerItem>
 
-        <StaggerItem className="mt-20">
+        <StaggerItem className="mt-14 sm:mt-20">
           <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-3">
             {STATS.map((s) => (
               <div

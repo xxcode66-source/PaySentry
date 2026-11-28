@@ -89,6 +89,7 @@ const TOC = [
   { href: "#developers", label: "For developers: SDK & MCP server" },
   { href: "#contracts", label: "Contracts & network" },
   { href: "#limitations", label: "Known limitations" },
+  { href: "#links", label: "Links" },
 ];
 
 export default function DocsPage() {

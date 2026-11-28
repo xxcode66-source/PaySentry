@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { WalletButton } from "@/components/shared/WalletButton";
 
 export function Logo({ size = 28 }: { size?: number }) {
@@ -27,6 +28,7 @@ const LINKS = [
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on();
@@ -37,11 +39,11 @@ export function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "glass-strong shadow-lg" : "bg-transparent"
+        scrolled || open ? "glass-strong shadow-lg" : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="transition hover:opacity-90">
+        <Link href="/" className="transition hover:opacity-90" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
         <div className="hidden items-center gap-7 md:flex">
@@ -55,10 +57,35 @@ export function Nav() {
             </Link>
           ))}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <WalletButton />
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-900/10 bg-stone-900/[0.03] text-ink transition hover:border-neon-caramel/50 md:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </nav>
+      {open && (
+        <nav className="border-t border-stone-900/5 bg-[#faf6ef]/95 backdrop-blur md:hidden" aria-label="Mobile">
+          <div className="mx-auto max-w-6xl px-4 py-2 sm:px-6">
+            {LINKS.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-[#6b543a] transition hover:bg-stone-900/5 hover:text-ink"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

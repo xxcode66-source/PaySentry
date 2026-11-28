@@ -94,7 +94,7 @@ export function RegistryPanel({ prefill }: { prefill?: string }) {
       />
 
       {/* Segmented tabs — one job at a time, instead of a long stacked page */}
-      <div className="mb-5 inline-flex rounded-xl border border-stone-900/10 bg-stone-900/[0.03] p-1">
+      <div className="mb-5 inline-flex max-w-full flex-wrap rounded-xl border border-stone-900/10 bg-stone-900/[0.03] p-1">
         {(
           [
             { id: "identity", label: "Your identity", icon: Fingerprint },
@@ -104,7 +104,7 @@ export function RegistryPanel({ prefill }: { prefill?: string }) {
           <button
             key={t.id}
             onClick={() => setView(t.id)}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition ${
               view === t.id
                 ? "bg-gradient-to-r from-neon-caramel/20 to-neon-caramel/20 text-ink shadow-glow-caramel"
                 : "text-[#7d6a52] hover:text-ink"

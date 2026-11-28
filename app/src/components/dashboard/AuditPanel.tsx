@@ -236,7 +236,7 @@ export function AuditPanel() {
               onClick={() => setScope("mine")}
               disabled={!address}
               title={address ? "Hanya event yang melibatkan wallet kamu" : "Connect wallet untuk melihat aktivitasmu"}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition ${
                 scope === "mine"
                   ? "bg-neon-caramel/15 text-neon-caramel"
                   : "text-[#7d6a52] hover:text-ink"
@@ -253,7 +253,7 @@ export function AuditPanel() {
             <button
               onClick={() => setScope("all")}
               title="Semua event di chain"
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition ${
                 scope === "all"
                   ? "bg-neon-caramel/15 text-neon-caramel"
                   : "text-[#7d6a52] hover:text-ink"
@@ -286,7 +286,7 @@ export function AuditPanel() {
               <button
                 key={f.id}
                 onClick={() => setFilter(f.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition ${
                   filter === f.id
                     ? "border-neon-caramel/60 bg-neon-caramel/10 text-neon-caramel"
                     : "border-stone-900/10 bg-stone-900/[0.03] text-[#7d6a52] hover:border-stone-900/25 hover:text-ink"
@@ -337,7 +337,7 @@ export function AuditPanel() {
         )}
         {grouped.map(([dateLabel, items]) => (
           <div key={dateLabel} className="relative">
-            <div className="sticky top-0 z-10 -mx-1 flex items-center gap-3 bg-ink/80 py-2 backdrop-blur">
+            <div className="sticky top-0 z-10 -mx-1 flex items-center gap-3 bg-ink-900/85 py-2 backdrop-blur">
               <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7d6a52]">{dateLabel}</span>
               <span className="rounded-full bg-stone-900/5 px-2 py-0.5 text-[11px] font-medium text-[#7d6a52]">
                 {items.length} {items.length === 1 ? "event" : "events"}
@@ -363,7 +363,7 @@ export function AuditPanel() {
             <button
               onClick={() => setPage(pageSafe - 1)}
               disabled={pageSafe <= 1}
-              className="inline-flex items-center gap-1 rounded-lg border border-stone-900/10 bg-stone-900/[0.03] px-3 py-1.5 text-xs font-medium text-[#6b543a] transition hover:border-neon-caramel/50 hover:text-neon-caramel disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded-lg border border-stone-900/10 bg-stone-900/[0.03] px-3 py-2 text-xs font-medium text-[#6b543a] transition hover:border-neon-caramel/50 hover:text-neon-caramel disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft className="h-3.5 w-3.5" /> Sebelumnya
             </button>
@@ -373,7 +373,7 @@ export function AuditPanel() {
             <button
               onClick={() => setPage(pageSafe + 1)}
               disabled={pageSafe >= totalPages}
-              className="inline-flex items-center gap-1 rounded-lg border border-stone-900/10 bg-stone-900/[0.03] px-3 py-1.5 text-xs font-medium text-[#6b543a] transition hover:border-neon-caramel/50 hover:text-neon-caramel disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded-lg border border-stone-900/10 bg-stone-900/[0.03] px-3 py-2 text-xs font-medium text-[#6b543a] transition hover:border-neon-caramel/50 hover:text-neon-caramel disabled:cursor-not-allowed disabled:opacity-40"
             >
               Berikutnya <ChevronRight className="h-3.5 w-3.5" />
             </button>

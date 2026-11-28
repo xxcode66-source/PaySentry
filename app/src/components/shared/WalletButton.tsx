@@ -23,7 +23,7 @@ export function WalletButton({ compact = false }: { compact?: boolean }) {
                 connected
                   ? "border border-neon-caramel/40 bg-neon-caramel/10 text-neon-caramel hover:bg-neon-caramel/20"
                   : "bg-neon-caramel text-ink shadow-glow-caramel hover:brightness-110"
-              } ${compact ? "px-3 py-1.5 text-xs" : "px-4 py-2"}`}
+              } ${compact ? "px-3 py-2 text-xs max-sm:min-h-[36px]" : "px-4 py-2 text-sm max-sm:min-h-[44px]"}`}
             >
               {connected ? (
                 <>

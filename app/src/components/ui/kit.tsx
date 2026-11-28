@@ -30,7 +30,7 @@ export function Button({
     "relative inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-caramel/60 disabled:opacity-40 disabled:cursor-not-allowed";
   const sizes = {
     sm: "px-3 py-1.5 text-xs",
-    md: "px-4 py-2.5 text-sm",
+    md: "px-4 py-2.5 text-sm max-sm:min-h-[44px]",
     lg: "px-6 py-3.5 text-base",
   };
   const variants = {
@@ -178,7 +178,7 @@ export function TextInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className={`w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 text-sm text-ink placeholder-[#97836a] outline-none transition-colors focus:border-neon-caramel/60 focus:bg-ink-800 ${
+        className={`w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 text-sm text-ink placeholder-[#97836a] outline-none transition-colors focus:border-neon-caramel/60 focus:bg-ink-800 max-sm:min-h-[44px] ${
           mono ? "font-mono text-xs" : ""
         }`}
       />
@@ -231,7 +231,7 @@ const TOAST_ICON: Record<string, string> = {
 export function ToastHost() {
   const { toasts, dismiss } = useToastStore();
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-[100] flex w-[min(92vw,380px)] flex-col gap-2">
+    <div className="pointer-events-none fixed bottom-20 right-4 z-[100] flex w-[min(92vw,380px)] flex-col gap-2 lg:bottom-4">
       <AnimatePresence>
         {toasts.map((t) => (
           <motion.div

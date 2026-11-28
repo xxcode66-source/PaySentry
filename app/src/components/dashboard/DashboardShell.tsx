@@ -68,7 +68,11 @@ export function DashboardShell() {
             <Logo />
           </Link>
           <div className="flex items-center gap-2">
-            <FaucetChip address={address} />
+            {/* Faucet chip only from sm up — at 360px logo + chip + wallet
+                button together overflow the bar when connected */}
+            <span className="hidden sm:block">
+              <FaucetChip address={address} />
+            </span>
             <WalletButton compact />
           </div>
         </div>
