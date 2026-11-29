@@ -13,8 +13,8 @@ on QDay Aevum Testnet — no backend, no database, the chain is the source of tr
 
 ## Requirements to build
 
-- **Android Studio** (Hedgehog / Iguana or newer) — it bundles the Gradle wrapper & JDK.
-- JDK 17, Android SDK 34, minSdk 26.
+- **Android Studio** (2025.x or newer — needs to offer SDK platform 37) — it bundles the Gradle wrapper & JDK.
+- JDK 17, **Android SDK 37 (compileSdk 37)**, minSdk 26, targetSdk 34. If SDK 37 is missing: Android Studio → SDK Manager → SDK Platforms → check **Android 37** → Apply. (Reown BOM 1.6.14 + transitive androidx libs require compileSdk 37 and AGP 9.1.0 — the old SDK 34 / AGP 8.5.2 combo fails `:app:checkDebugAarMetadata` with 53 issues.)
 - Android Studio will auto-generate the Gradle wrapper on first open (`Sync`).
 
 > **Note:** this code was written on a VM without a JDK/Android SDK, so it has

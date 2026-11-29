@@ -6,7 +6,11 @@ plugins {
 
 android {
     namespace = "com.paysentry.app"
-    compileSdk = 34
+    // 37 (not 34): Reown android-core 1.6.14 and transitive androidx
+    // (core-ktx 1.19.0, compose 1.11.2, activity 1.12.4, okhttp 5.4.0)
+    // require compileSdk >= 37 — see :app:checkDebugAarMetadata failure
+    // 29 Nov 2026. targetSdk stays 34 on purpose.
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.paysentry.app"
