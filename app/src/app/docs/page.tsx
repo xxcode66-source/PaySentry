@@ -332,16 +332,19 @@ export default function DocsPage() {
                 ]}
               />
               <p>
-                The contracts are <strong className="text-ink">not yet verified on Blockscout</strong>{" "}
-                (source code not published there). An independent audit on 28 Nov 2026 verified
-                the deployed runtime bytecode against a local build of the repo source and found
-                them byte-for-byte identical — the code you read in the repo is the code that is
-                live. Verifying the source on Blockscout is still on the to-do list.
+                The contracts are <strong className="text-ink">verified on Blockscout</strong>{" "}
+                (source code published there since 29 Nov 2026 —{" "}
+                <a href={`${EXPLORER}/address/${REGISTRY}`} target="_blank" rel="noreferrer" className="text-neon-caramel hover:underline">PayeeRegistry</a>{" "}
+                and{" "}
+                <a href={`${EXPLORER}/address/${GUARD}`} target="_blank" rel="noreferrer" className="text-neon-caramel hover:underline">PaymentGuard</a>).
+                An independent audit on 28 Nov 2026 had already verified the deployed runtime
+                bytecode against a local build of the repo source and found them byte-for-byte
+                identical — the code you read in the repo is the code that is live.
               </p>
               <p>
-                Live activity is still thin: as of 28 Nov 2026 the audit trail holds{" "}
-                <strong className="text-ink">38 events — 3 checks, 3 payments, 32 registry
-                events</strong> — including the first real payment of 1 tUSD8 on 24 Nov 2026.
+                Live activity is still thin: as of 29 Nov 2026 the audit trail holds{" "}
+                <strong className="text-ink">56 events — 9 checks, 9 payments, 37 registry
+                events, 1 session</strong> — including the first real payment of 1 tUSD8 on 24 Nov 2026.
                 You can browse every event in the dashboard&apos;s{" "}
                 <Link href="/dashboard?tab=audit" className="text-neon-caramel hover:underline">Audit tab</Link>.
               </p>
@@ -391,6 +394,7 @@ export default function DocsPage() {
                 <li><Link href="/" className="text-neon-caramel hover:underline">Live site</Link> — landing page and dashboard entry point.</li>
                 <li><Link href="/dashboard" className="text-neon-caramel hover:underline">Dashboard</Link> — Verify, Pay, Sessions, Registry, Audit.</li>
                 <li><Link href="/demo" className="text-neon-caramel hover:underline">Guided demo</Link> — the 6-step demo flow, from scam to safe, with the 2:50 demo video.</li>
+                <li><a href="https://www.youtube.com/watch?v=EQj7LxwiwzM" target="_blank" rel="noreferrer" className="text-neon-caramel hover:underline">Demo video (YouTube)</a> — the 2:50 walkthrough: connect wallet, verify, guarded pay, AI agent, audit trail.</li>
                 <li><a href="https://github.com/xxcode66-source/PaySentry" target="_blank" rel="noreferrer" className="text-neon-caramel hover:underline">GitHub — xxcode66-source/PaySentry</a> — contracts, app, SDK, MCP server.</li>
                 <li><a href={EXPLORER} target="_blank" rel="noreferrer" className="text-neon-caramel hover:underline">Block explorer (testnet)</a> — contracts, transactions, events.</li>
                 <li><a href="https://faucet.qday.info/en" target="_blank" rel="noreferrer" className="text-neon-caramel hover:underline">Testnet faucet</a> — tQDAY gas + tUSD8 for trying the demo.</li>
