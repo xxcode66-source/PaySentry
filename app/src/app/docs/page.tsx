@@ -377,8 +377,11 @@ export default function DocsPage() {
                   USDT-style tokens without a return value are not supported. tUSD8 works.
                 </li>
                 <li>
-                  <strong className="text-ink">No demo video yet.</strong> The guided in-app
-                  demo and the agent CLI are the demo today.
+                  <strong className="text-ink">Demo video.</strong> The 2:50 walkthrough is
+                  embedded at the top of the{" "}
+                  <Link href="/demo" className="text-neon-caramel hover:underline">guided demo</Link>{" "}
+                  and on{" "}
+                  <a href="https://www.youtube.com/watch?v=EQj7LxwiwzM" target="_blank" rel="noreferrer" className="text-neon-caramel hover:underline">YouTube</a>.
                 </li>
               </ul>
             </Section>
@@ -387,7 +390,7 @@ export default function DocsPage() {
               <ul className="list-disc space-y-2 pl-5">
                 <li><Link href="/" className="text-neon-caramel hover:underline">Live site</Link> — landing page and dashboard entry point.</li>
                 <li><Link href="/dashboard" className="text-neon-caramel hover:underline">Dashboard</Link> — Verify, Pay, Sessions, Registry, Audit.</li>
-                <li><Link href="/demo" className="text-neon-caramel hover:underline">Guided demo</Link> — the 6-step demo flow, from scam to safe.</li>
+                <li><Link href="/demo" className="text-neon-caramel hover:underline">Guided demo</Link> — the 6-step demo flow, from scam to safe, with the 2:50 demo video.</li>
                 <li><a href="https://github.com/xxcode66-source/PaySentry" target="_blank" rel="noreferrer" className="text-neon-caramel hover:underline">GitHub — xxcode66-source/PaySentry</a> — contracts, app, SDK, MCP server.</li>
                 <li><a href={EXPLORER} target="_blank" rel="noreferrer" className="text-neon-caramel hover:underline">Block explorer (testnet)</a> — contracts, transactions, events.</li>
                 <li><a href="https://faucet.qday.info/en" target="_blank" rel="noreferrer" className="text-neon-caramel hover:underline">Testnet faucet</a> — tQDAY gas + tUSD8 for trying the demo.</li>

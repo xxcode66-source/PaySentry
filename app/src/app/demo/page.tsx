@@ -14,6 +14,10 @@ import { qdayAevum } from "@/lib/web3/chain";
 
 const DEMO_PAYEE = ""; // user pastes or uses their own wallet in step 2
 
+// Demo video (YouTube, unlisted) — the full 2:50 walkthrough: connect wallet,
+// verify, guarded pay, Blockscout proof, AI agent, audit trail.
+const DEMO_VIDEO_ID = "EQj7LxwiwzM";
+
 interface Step {
   id: number;
   title: string;
@@ -55,6 +59,35 @@ export default function DemoPage() {
           bounded agents, and the guardrail that blocks a fraudulent payment on-chain. Each step
           links into the console pre-filled where it makes sense.
         </p>
+
+        {/* demo video — watch the whole flow first, then try it yourself */}
+        <div className="mt-8">
+          <div className="glass overflow-hidden rounded-3xl">
+            <div className="aspect-video w-full">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${DEMO_VIDEO_ID}`}
+                title="PaySentry demo video — Confirmation of Payee for AI agents"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                loading="lazy"
+                className="h-full w-full"
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 sm:px-6">
+              <p className="text-xs text-[#7d6a52]">
+                Watch first — 2:50 · connect wallet, verify, guarded pay, AI agent, audit trail.
+              </p>
+              <a
+                href={`https://www.youtube.com/watch?v=${DEMO_VIDEO_ID}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-neon-caramel hover:underline"
+              >
+                Watch on YouTube <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
 
         {/* progress */}
         <div className="mt-8 flex items-center gap-1.5">
