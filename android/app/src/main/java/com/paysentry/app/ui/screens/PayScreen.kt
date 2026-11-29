@@ -241,14 +241,22 @@ fun PayScreen(vm: PaySentryViewModel) {
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
-                    val w = runCatching {
-                        val parts = amount.trim().split(".")
-                        BigInteger(parts.getOrElse(0) { "0" }.ifEmpty { "0" } + parts.getOrElse(1) { "" }.padEnd(6, '0').take(6))
-                    }.getOrNull()
-                    if (w != null) vm.guardPay(payee, name, w, enforce)
-                    confirmSend = false
-                }) { Text("Confirm", color = CaramelDark) }
+                TextButton(
+                    enabled = !checking,
+                    onClick = {
+                        // Belt-and-braces: the button is disabled while the
+                        // CoP check runs, so a fast tap can't send before
+                        // the verdict appears.
+                        if (!checking) {
+                            val w = runCatching {
+                                val parts = amount.trim().split(".")
+                                BigInteger(parts.getOrElse(0) { "0" }.ifEmpty { "0" } + parts.getOrElse(1) { "" }.padEnd(6, '0').take(6))
+                            }.getOrNull()
+                            if (w != null) vm.guardPay(payee, name, w, enforce)
+                            confirmSend = false
+                        }
+                    },
+                ) { Text("Confirm", color = CaramelDark) }
             },
             dismissButton = {
                 TextButton(onClick = { confirmSend = false }) { Text("Cancel") }

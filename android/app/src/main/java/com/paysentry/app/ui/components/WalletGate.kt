@@ -156,23 +156,25 @@ private fun ChooseStep(
     )
     Spacer(Modifier.height(24.dp))
 
-    Row(
+    // Stacked full-width on narrow phones — side-by-side the two cards
+    // wrapped to several lines and felt cramped.
+    Column(
         Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         GateOptionCard(
             title = "Connect Wallet",
             desc = "Use MetaMask, Rainbow, Trust… via WalletConnect. Your key stays in your wallet app.",
             cta = "Connect",
             onClick = onConnect,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.fillMaxWidth(),
         )
         GateOptionCard(
             title = "Create New Wallet",
             desc = "Generate a wallet inside this app. 12-word backup, stored encrypted on this phone.",
             cta = "Create",
             onClick = onCreate,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 

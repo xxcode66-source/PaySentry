@@ -106,7 +106,7 @@ fun HomeScreen(vm: PaySentryViewModel, onGoToRegistry: () -> Unit) {
             contentDescription = null,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .size(220.dp)
+                .size(160.dp)
                 .alpha(0.45f)
                 .mascotDrift(enabled = !reduced),
         )
@@ -153,7 +153,7 @@ fun HomeScreen(vm: PaySentryViewModel, onGoToRegistry: () -> Unit) {
             Spacer(Modifier.height(22.dp))
 
             Entrance(delayMs = 60) {
-                Text("Total balance", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+                Text("tUSD8 balance", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
                 Spacer(Modifier.height(6.dp))
                 Text(
                     "$" + rememberCountUp(tusd8),
@@ -400,13 +400,16 @@ private fun TokenCard(
     value: String,
     accent: Color,
 ) {
+    val reduced = rememberReducedMotion()
     val transition = rememberInfiniteTransition(label = "sheen")
-    val sheen by transition.animateFloat(
+    val sheenAnim by transition.animateFloat(
         initialValue = 0.10f,
         targetValue = 0.26f,
         animationSpec = infiniteRepeatable(tween(2200), RepeatMode.Reverse),
         label = "sheen",
     )
+    // Static mid sheen when "Remove animations" is on.
+    val sheen = if (reduced) 0.18f else sheenAnim
 
     Box(
         Modifier

@@ -56,6 +56,7 @@ import com.paysentry.app.ui.theme.TextMuted
 import com.paysentry.app.ui.theme.TextPrimary
 import com.paysentry.app.ui.theme.TextSecondary
 import com.paysentry.app.ui.theme.rememberPressScale
+import com.paysentry.app.ui.theme.rememberReducedMotion
 
 // ---------------------------------------------------------------------------
 // Shared components — light warm theme (see ui/theme/Color.kt).
@@ -91,13 +92,16 @@ fun ScreenHeader(title: String, subtitle: String, modifier: Modifier = Modifier)
 
 @Composable
 fun WalletTopBar(address: String, onRefresh: () -> Unit, onLogout: () -> Unit, modifier: Modifier = Modifier) {
+    val reduced = rememberReducedMotion()
     val transition = rememberInfiniteTransition(label = "topbar")
-    val dot by transition.animateFloat(
+    val dotAnim by transition.animateFloat(
         initialValue = 0.4f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(1200), RepeatMode.Reverse),
         label = "dot",
     )
+    // Static full-opacity dot when "Remove animations" is on.
+    val dot = if (reduced) 1f else dotAnim
     val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -281,13 +285,16 @@ fun GradientButton(
     loading: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
+    val reduced = rememberReducedMotion()
     val transition = rememberInfiniteTransition(label = "btn")
-    val glow by transition.animateFloat(
+    val glowAnim by transition.animateFloat(
         initialValue = 0.12f,
         targetValue = 0.35f,
         animationSpec = infiniteRepeatable(tween(1600), RepeatMode.Reverse),
         label = "glow",
     )
+    // Static mid sheen when "Remove animations" is on.
+    val glow = if (reduced) 0.2f else glowAnim
     val interactionSource = remember { MutableInteractionSource() }
     val pressScale = rememberPressScale(interactionSource)
     Surface(
@@ -311,8 +318,8 @@ fun GradientButton(
                     else Brush.horizontalGradient(listOf(Cream, Cream))
                 )
         ) {
-            // animated sheen
-            if (enabled) {
+            // animated sheen — static when "Remove animations" is on
+            if (enabled && !reduced) {
                 Box(
                     Modifier
                         .matchParentSize()

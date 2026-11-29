@@ -43,6 +43,7 @@ import com.paysentry.app.ui.components.ScreenHeader
 import com.paysentry.app.ui.theme.CaramelDark
 import com.paysentry.app.ui.theme.Entrance
 import com.paysentry.app.ui.theme.Red
+import com.paysentry.app.ui.theme.rememberReducedMotion
 import com.paysentry.app.ui.theme.TextPrimary
 import com.paysentry.app.ui.theme.TextSecondary
 import com.paysentry.app.ui.theme.WarmWhite
@@ -55,13 +56,16 @@ fun VerifyScreen(vm: PaySentryViewModel) {
     val checking by vm.checking.collectAsState()
     val toast by vm.toast.collectAsState()
 
+    val reduced = rememberReducedMotion()
     val transition = rememberInfiniteTransition(label = "verdict")
-    val pulse by transition.animateFloat(
+    val pulseAnim by transition.animateFloat(
         initialValue = 0.5f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(1400), RepeatMode.Reverse),
         label = "vpulse",
     )
+    // Static full-opacity dot when "Remove animations" is on.
+    val pulse = if (reduced) 1f else pulseAnim
 
     Column(
         Modifier
@@ -110,7 +114,6 @@ fun VerifyScreen(vm: PaySentryViewModel) {
                             Brush.linearGradient(listOf(accent.copy(alpha = 0.14f), Color.Transparent)),
                             RoundedCornerShape(22.dp),
                         )
-                        .background(Color.White, RoundedCornerShape(22.dp))
                 ) {
                     Column(Modifier.padding(20.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
