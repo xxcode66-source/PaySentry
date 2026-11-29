@@ -29,7 +29,7 @@ const normalize = (value: string): string => {
   return normalized.endsWith(" ") ? normalized.slice(0, -1) : normalized;
 };
 
-function levenshtein(a: string, b: string): number {
+export function levenshtein(a: string, b: string): number {
   let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
   let current = new Array<number>(b.length + 1);
 
@@ -89,4 +89,39 @@ export function verdictExplainer(result: MatchResult, matchedAs: string): string
     case 0:
       return "No identity is registered for this address, or no name was provided.";
   }
+}
+
+/**
+ * Typosquat / typo hint: the closest registered name at Levenshtein
+ * distance 1..maxDistance from `name`, or null.
+ *
+ * Returns null when:
+ * - the input is empty or a single character (a 1-char string is
+ *   distance <= 2 from almost any 2-letter name, so warning on it
+ *   would be pure noise),
+ * - the input exactly matches a registered name (distance 0) — an
+ *   exact match needs no hint, even if it belongs to a different payee.
+ *
+ * This is a hint only — the caller must never block a payment on it.
+ */
+export function findNearName(
+  candidates: readonly string[],
+  name: string,
+  maxDistance = 2,
+): string | null {
+  const query = normalize(name);
+  if (query.length < 2) return null;
+  let best: string | null = null;
+  let bestDist = maxDistance + 1;
+  for (const candidate of candidates) {
+    const normalizedCandidate = normalize(candidate);
+    if (!normalizedCandidate) continue;
+    if (normalizedCandidate === query) return null;
+    const d = levenshtein(query, normalizedCandidate);
+    if (d >= 1 && d <= maxDistance && d < bestDist) {
+      best = candidate;
+      bestDist = d;
+    }
+  }
+  return best;
 }

@@ -15,6 +15,7 @@ const COLS: { title: string; links: { label: string; href: string; external?: bo
       { label: "Guarded payment", href: "/dashboard?tab=pay" },
       { label: "Audit trail", href: "/dashboard?tab=audit" },
       { label: "Guided demo", href: "/demo" },
+      { label: "Payee directory", href: "/directory" },
     ],
   },
   {

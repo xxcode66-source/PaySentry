@@ -28,7 +28,7 @@ export function Hero() {
           there is room for it beside the text column. At lg (1024–1279px)
           the text column is still full-width (max-w-6xl container), so the
           mascot is only 160px there — it clears the headline glyphs — and
-          grows to 360px from xl, where the container stops growing. */}
+          grows to 320px from xl, where the container stops growing. */}
       <div
         className="pointer-events-none absolute right-2 top-1/2 z-0 hidden -translate-y-1/2 lg:block"
         aria-hidden
@@ -37,7 +37,7 @@ export function Hero() {
         <img
           src="/mascot-bg.png"
           alt=""
-          className="animate-mascot-drift h-auto w-[160px] opacity-60 xl:w-[360px] xl:opacity-80"
+          className="animate-mascot-drift h-auto w-[160px] opacity-60 xl:w-[320px] xl:opacity-80"
         />
       </div>
       {/* light scrim behind the text column only — strong enough to calm the

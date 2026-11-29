@@ -339,12 +339,13 @@ export default function DocsPage() {
                 <a href={`${EXPLORER}/address/${GUARD}`} target="_blank" rel="noreferrer" className="text-neon-caramel hover:underline">PaymentGuard</a>).
                 An independent audit on 28 Nov 2026 had already verified the deployed runtime
                 bytecode against a local build of the repo source and found them byte-for-byte
-                identical — the code you read in the repo is the code that is live.
+                identical — the code you read in the repo is the code that is live. Full report:{" "}
+                <a href="https://github.com/xxcode66-source/PaySentry/blob/main/audit-report-2026-11-28.md" target="_blank" rel="noreferrer" className="text-neon-caramel hover:underline">audit-report-2026-11-28.md</a>.
               </p>
               <p>
                 Live activity is still thin: as of 29 Nov 2026 the audit trail holds{" "}
-                <strong className="text-ink">56 events — 9 checks, 9 payments, 37 registry
-                events, 1 session</strong> — including the first real payment of 1 tUSD8 on 24 Nov 2026.
+                <strong className="text-ink">57 events — 9 checks, 9 payments, 37 registry
+                events, 2 sessions</strong> — including the first real payment of 1 tUSD8 on 24 Nov 2026.
                 You can browse every event in the dashboard&apos;s{" "}
                 <Link href="/dashboard?tab=audit" className="text-neon-caramel hover:underline">Audit tab</Link>.
               </p>

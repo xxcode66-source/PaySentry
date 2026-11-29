@@ -13,7 +13,9 @@ import {
 } from "wagmi";
 import { Button, PanelHeader, VerdictPill } from "@/components/ui/kit";
 import { WalletButton } from "@/components/shared/WalletButton";
-import { predictCheck } from "@/lib/cop/simulate";
+import { useAuditTrail } from "@/components/dashboard/AuditProvider";
+import { buildDirectory } from "@/lib/audit/directory";
+import { findNearName, predictCheck } from "@/lib/cop/simulate";
 import { explainTxError, formatUsd, parseUsd, shortAddr } from "@/lib/format";
 import { toast } from "@/lib/store/toast";
 import { ERC20_ABI, GUARD_ABI, REGISTRY_ABI } from "@/lib/web3/abis";
@@ -43,6 +45,21 @@ export function PayPanel({ prefill }: { prefill?: { address?: string; name?: str
   });
   const candidates = useMemo(() => (identity?.[0] ? [identity[0]] : []), [identity]);
   const predicted = useMemo(() => predictCheck(candidates, name), [candidates, name]);
+
+  // Typosquat hint — the names of every registered payee, replayed from
+  // the public audit trail (works without a connected wallet). If the typed
+  // name is 1–2 edits away from a registered name, suggest it. This is a
+  // warning only: it never blocks a payment, and it stays silent on an
+  // exact match (findNearName returns null then).
+  const { rows: auditRows } = useAuditTrail();
+  const registeredNames = useMemo(
+    () => buildDirectory(auditRows).map((d) => d.name),
+    [auditRows],
+  );
+  const typoSuggestion = useMemo(
+    () => (name.trim() ? findNearName(registeredNames, name) : null),
+    [registeredNames, name],
+  );
 
   // Balance & allowance
   const { data: balance, refetch: refetchBalance } = useContractRead({
@@ -180,6 +197,27 @@ export function PayPanel({ prefill }: { prefill?: { address?: string; name?: str
               <span className="text-[11px] text-[#6b543a]">—</span>
             )}
           </div>
+          {typoSuggestion && (
+            <motion.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-2 flex flex-wrap items-start gap-2 rounded-xl border border-neon-caramel/40 bg-neon-caramel/10 px-3 py-2.5"
+            >
+              <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-neon-caramel" />
+              <p className="min-w-0 flex-1 text-xs leading-relaxed text-[#6b543a]">
+                Did you mean{" "}
+                <button
+                  type="button"
+                  onClick={() => setName(typoSuggestion)}
+                  className="font-semibold text-ink underline decoration-neon-caramel/60 underline-offset-2 transition hover:text-neon-caramel"
+                >
+                  “{typoSuggestion}”
+                </button>
+                ? This name is close to a registered payee — double-check the address before
+                paying. This is only a warning; it never blocks a payment.
+              </p>
+            </motion.div>
+          )}
         </div>
 
         {/* Mode selector */}

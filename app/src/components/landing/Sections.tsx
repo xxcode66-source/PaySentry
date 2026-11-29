@@ -341,6 +341,9 @@ export function BuiltOn() {
               <a href={EXPLORER_URL} target="_blank" rel="noreferrer">
                 <Button variant="subtle" size="sm">Explorer ↗</Button>
               </a>
+              <Link href="/directory">
+                <Button variant="subtle" size="sm">Directory →</Button>
+              </Link>
               <a href="https://dorahacks.io/hackathon/qday" target="_blank" rel="noreferrer">
                 <Button variant="subtle" size="sm">Hackathon ↗</Button>
               </a>

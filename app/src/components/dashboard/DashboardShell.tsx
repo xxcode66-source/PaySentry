@@ -150,12 +150,17 @@ export function DashboardShell() {
               >
                 {tab === "home" && <HomePanel />}
                 {tab === "verify" && <VerifyPanel prefill={prefill} />}
-                {tab === "pay" && <PayPanel prefill={prefill} />}
+                {/* The audit scan (hundreds of eth_getLogs calls) runs only
+                    on the tabs that need the trail — Audit for the trail
+                    itself, Pay for the typosquat hint — never on dashboard
+                    load, and no new network calls anywhere else. */}
+                {tab === "pay" && (
+                  <AuditProvider>
+                    <PayPanel prefill={prefill} />
+                  </AuditProvider>
+                )}
                 {tab === "sessions" && <SessionsPanel />}
                 {tab === "registry" && <RegistryPanel prefill={registryPrefill} />}
-                {/* The audit scan (hundreds of eth_getLogs calls) runs only here,
-                    when the user actually opens the Audit tab — no chain scan
-                    on dashboard load, and no new network calls anywhere else. */}
                 {tab === "audit" && (
                   <AuditProvider>
                     <AuditPanel />

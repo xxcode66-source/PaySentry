@@ -24,6 +24,7 @@ const LINKS = [
   { href: "/#qday", label: "QDay" },
   { href: "/docs", label: "Docs" },
   { href: "/demo", label: "Guided demo" },
+  { href: "/directory", label: "Directory" },
 ];
 
 export function Nav() {
