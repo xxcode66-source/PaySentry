@@ -158,7 +158,7 @@ export function AuditPanel() {
                       : "border-stone-900/10 bg-stone-900/[0.03] text-[#7d6a52]"
                   }`}
                 >
-                  <span className={`h-1.5 w-1.5 rounded-full ${live ? "animate-pulse bg-neon-green" : "bg-[#97836a]"}`} />
+                  <span className={`h-1.5 w-1.5 rounded-full ${live ? "animate-pulse bg-neon-green" : "bg-[#77644d]"}`} />
                   {live ? "Live" : loading ? "Syncing" : "Not configured"}
                 </span>
               </div>
@@ -199,7 +199,7 @@ export function AuditPanel() {
               style={{ width: `${progressPct}%` }}
             />
           </div>
-          <p className="mt-2 font-mono text-[11px] text-[#97836a]">
+          <p className="mt-2 font-mono text-[11px] text-[#77644d]">
             {scanned.toString()} / {totalToScan.toString()} blocks · from deployment block {DEPLOY_BLOCK.toString()}
           </p>
         </div>
@@ -267,12 +267,12 @@ export function AuditPanel() {
             </button>
           </div>
           <div className="relative w-full sm:w-64">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#97836a]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#77644d]" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search address, name, tx hash…"
-              className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 py-2.5 pl-9 pr-3 text-sm text-ink placeholder-[#97836a] outline-none transition-colors focus:border-neon-caramel/60"
+              className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 py-2.5 pl-9 pr-3 text-sm text-ink placeholder-[#77644d] outline-none transition-colors focus:border-neon-caramel/60"
             />
           </div>
         </div>
@@ -320,7 +320,7 @@ export function AuditPanel() {
                     ? "No events match your search."
                     : "No events yet"}
             </p>
-            <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-[#97836a]">
+            <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-[#77644d]">
               {scope === "mine" && !address
                 ? "Switch to “Semua jaringan” to browse the whole network trail, or connect your wallet to filter it down to your own payments, checks and sessions."
                 : scope === "mine"
@@ -367,7 +367,7 @@ export function AuditPanel() {
             >
               <ChevronLeft className="h-3.5 w-3.5" /> Sebelumnya
             </button>
-            <span className="px-1 text-xs text-[#97836a]">
+            <span className="px-1 text-xs text-[#77644d]">
               Halaman {pageSafe} dari {totalPages}
             </span>
             <button
@@ -398,8 +398,8 @@ function StatCard({
   return (
     <div className="glass rounded-2xl px-4 py-3.5">
       <div className="flex items-center gap-2">
-        <Icon className="h-3.5 w-3.5 text-[#97836a]" />
-        <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#97836a]">{label}</p>
+        <Icon className="h-3.5 w-3.5 text-[#77644d]" />
+        <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#77644d]">{label}</p>
       </div>
       <p className={`mt-1.5 font-display text-2xl font-semibold tabular-nums ${tone}`}>{value}</p>
     </div>
@@ -441,7 +441,7 @@ function AuditItem({ row, isLast }: { row: AuditRow; isLast?: boolean }) {
                 ? "bg-neon-caramel"
                 : meta.tone === "warn"
                   ? "bg-neon-caramel"
-                  : "bg-[#97836a]"
+                  : "bg-[#77644d]"
         }`}
       />
       <a
@@ -477,7 +477,7 @@ function AuditItem({ row, isLast }: { row: AuditRow; isLast?: boolean }) {
               </span>
             </div>
             <p className="mt-1 text-xs leading-relaxed text-[#7d6a52]">{row.detail}</p>
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#97836a]">
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#77644d]">
               <span className="inline-flex items-center gap-1">
                 <span className="font-mono">#{row.blockNumber.toString()}</span>
               </span>
@@ -486,7 +486,7 @@ function AuditItem({ row, isLast }: { row: AuditRow; isLast?: boolean }) {
               </span>
               <button
                 onClick={copyHash}
-                className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-[#97836a] transition hover:bg-stone-900/5 hover:text-neon-caramel"
+                className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-[#77644d] transition hover:bg-stone-900/5 hover:text-neon-caramel"
                 title="Copy transaction hash"
               >
                 {copied ? <Check className="h-3 w-3 text-neon-green" /> : <Copy className="h-3 w-3" />}
@@ -500,7 +500,7 @@ function AuditItem({ row, isLast }: { row: AuditRow; isLast?: boolean }) {
           {row.amount && (
             <div className="shrink-0 text-right">
               <p className="font-display text-base font-semibold tabular-nums text-ink">{row.amount}</p>
-              <p className="mt-0.5 text-[11px] text-[#97836a]">tUSD8</p>
+              <p className="mt-0.5 text-[11px] text-[#77644d]">tUSD8</p>
             </div>
           )}
         </div>

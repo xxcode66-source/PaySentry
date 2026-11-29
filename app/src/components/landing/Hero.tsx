@@ -25,7 +25,10 @@ export function Hero() {
           at tablet widths the centered text column spans nearly the full
           viewport, so the mascot would sit on top of the paragraph and the
           buttons (the word "blocked" even landed on its dark visor); from lg
-          there is room for it beside the text column */}
+          there is room for it beside the text column. At lg (1024–1279px)
+          the text column is still full-width (max-w-6xl container), so the
+          mascot is only 160px there — it clears the headline glyphs — and
+          grows to 360px from xl, where the container stops growing. */}
       <div
         className="pointer-events-none absolute right-2 top-1/2 z-0 hidden -translate-y-1/2 lg:block"
         aria-hidden
@@ -34,7 +37,7 @@ export function Hero() {
         <img
           src="/mascot-bg.png"
           alt=""
-          className="animate-mascot-drift h-auto w-[260px] opacity-80 lg:w-[360px]"
+          className="animate-mascot-drift h-auto w-[160px] opacity-60 xl:w-[360px] xl:opacity-80"
         />
       </div>
       {/* light scrim behind the text column only — strong enough to calm the
@@ -50,7 +53,7 @@ export function Hero() {
 
       <Stagger className="relative z-10 mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 sm:py-28">
         <StaggerItem className="flex justify-center">
-          <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-neon-caramel/40 bg-neon-caramel/10 px-4 py-1.5 text-center text-xs font-medium text-neon-caramel">
+          <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-neon-caramel/40 bg-neon-caramel/10 px-4 py-1.5 text-center text-xs font-medium text-[#8a5a33]">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon-caramel opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-neon-caramel" />
@@ -109,7 +112,7 @@ export function Hero() {
       </Stagger>
 
       <motion.div
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-[#97836a]"
+        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-[#77644d]"
         animate={{ y: [0, 8, 0] }}
         transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
         aria-hidden

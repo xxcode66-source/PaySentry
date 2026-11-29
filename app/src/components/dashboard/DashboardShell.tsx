@@ -102,10 +102,10 @@ export function DashboardShell() {
                     className="absolute left-0 top-1/2 h-7 w-1 -translate-y-1/2 rounded-full bg-gradient-to-b from-neon-caramel to-neon-caramel shadow-glow-caramel"
                   />
                 )}
-                <t.icon className={`h-4 w-4 ${tab === t.id ? "text-neon-caramel" : "text-[#97836a] group-hover:text-[#6b543a]"}`} />
+                <t.icon className={`h-4 w-4 ${tab === t.id ? "text-neon-caramel" : "text-[#77644d] group-hover:text-[#6b543a]"}`} />
                 <span className="min-w-0">
                   <span className={`block text-sm font-semibold ${tab === t.id ? "text-ink" : ""}`}>{t.label}</span>
-                  <span className="block text-[10px] text-[#97836a]">{t.desc}</span>
+                  <span className="block text-[10px] text-[#77644d]">{t.desc}</span>
                 </span>
               </button>
             ))}
@@ -116,7 +116,7 @@ export function DashboardShell() {
               <WalletButton />
             </div>
             <div className="rounded-xl border border-stone-900/10 bg-stone-900/[0.03] px-3 py-2.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#97836a]">Network</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#77644d]">Network</p>
               <p className="mt-1 flex items-center gap-2 text-xs text-neon-green">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon-green opacity-60" />
@@ -165,7 +165,7 @@ export function DashboardShell() {
             </AnimatePresence>
 
               {/* Status footer — same source of truth on every tab */}
-              <footer className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-stone-900/10 pt-4 text-[11px] text-[#97836a]">
+              <footer className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-stone-900/10 pt-4 text-[11px] text-[#77644d]">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-neon-green" />
                   QDay Aevum · chain 44005
@@ -190,7 +190,7 @@ export function DashboardShell() {
               key={t.id}
               onClick={() => setTab(t.id)}
               className={`flex flex-col items-center gap-1 py-2.5 transition ${
-                tab === t.id ? "text-neon-caramel" : "text-[#97836a]"
+                tab === t.id ? "text-neon-caramel" : "text-[#77644d]"
               }`}
             >
               <t.icon className="h-5 w-5" />

@@ -141,7 +141,7 @@ function StepOne({ netOk }: { netOk: boolean }) {
       >
         Faucet — get tQDAY gas + tUSD8 <ExternalLink className="h-3.5 w-3.5" />
       </a>
-      <p className="text-xs text-[#97836a]">
+      <p className="text-xs text-[#77644d]">
         Tip: claim faucet for every demo address now (the faucet has a cooldown).
       </p>
     </div>
@@ -187,7 +187,7 @@ function StepFour() {
           onChange={(e) => setPayee(e.target.value)}
           placeholder="0x… payee address (step 2 wallet)"
           spellCheck={false}
-          className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3 py-2.5 font-mono text-xs text-ink placeholder-[#97836a] outline-none focus:border-neon-caramel/60"
+          className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3 py-2.5 font-mono text-xs text-ink placeholder-[#77644d] outline-none focus:border-neon-caramel/60"
         />
         <input
           value={name}
@@ -198,10 +198,10 @@ function StepFour() {
       <div className="flex flex-wrap items-center gap-3">
         <VerdictPill result={result} size="lg" />
         {displayName && <span className="text-xs text-[#7d6a52]">registry: “{displayName}”</span>}
-        {!address && <span className="text-xs text-[#97836a]">connect wallet for full flow</span>}
+        {!address && <span className="text-xs text-[#77644d]">connect wallet for full flow</span>}
       </div>
       <StepLinkRow href="/dashboard?tab=verify" label="Open full Verify tab" />
-      <p className="text-xs text-[#97836a]">
+      <p className="text-xs text-[#77644d]">
         Try the typo: change the last character of the name — the verdict should drop to CLOSE MATCH.
       </p>
     </div>
@@ -267,7 +267,7 @@ function CheckRow({ ok, label }: { ok: boolean; label: string }) {
       ) : (
         <CircleDashed className="h-5 w-5 text-[#6b543a]" />
       )}
-      <span className={ok ? "text-ink" : "text-[#97836a]"}>{label}</span>
+      <span className={ok ? "text-ink" : "text-[#77644d]"}>{label}</span>
     </div>
   );
 }

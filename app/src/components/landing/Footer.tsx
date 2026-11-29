@@ -40,7 +40,7 @@ export function Footer() {
               Trustless Confirmation of Payee for the agentic economy. Check first, pay second —
               enforced on-chain, not by trust.
             </p>
-            <p className="mt-4 text-xs text-[#97836a]">
+            <p className="mt-4 text-xs text-[#77644d]">
               MIT License · Built for{" "}
               <a
                 href="https://dorahacks.io/hackathon/qday"
@@ -54,7 +54,7 @@ export function Footer() {
           </div>
           {COLS.map((col) => (
             <div key={col.title}>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#97836a]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#77644d]">
                 {col.title}
               </p>
               <ul className="mt-4 space-y-2.5">
@@ -85,7 +85,7 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-stone-900/5 pt-5 font-mono text-[11px] text-[#97836a]">
+        <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-stone-900/5 pt-5 font-mono text-[11px] text-[#77644d]">
           <span>QDay Aevum · chain 44005</span>
           <span>
             Guard{" "}

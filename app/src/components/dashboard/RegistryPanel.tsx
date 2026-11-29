@@ -132,7 +132,7 @@ export function RegistryPanel({ prefill }: { prefill?: string }) {
             <>
               {registered && (
                 <p className="mb-4 rounded-lg border border-stone-900/10 bg-stone-900/5 px-3 py-2.5 text-sm text-ink">
-                  “{myDisplayName}” <span className="ml-2 text-[11px] text-[#97836a]">({shortAddr(me)})</span>
+                  “{myDisplayName}” <span className="ml-2 text-[11px] text-[#77644d]">({shortAddr(me)})</span>
                 </p>
               )}
               <label className="mb-1 block text-xs text-[#7d6a52]">
@@ -142,7 +142,7 @@ export function RegistryPanel({ prefill }: { prefill?: string }) {
                 value={myName}
                 onChange={(e) => setMyName(e.target.value)}
                 placeholder='Your Name here'
-                className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3 py-2.5 text-sm text-ink placeholder-[#97836a] outline-none focus:border-neon-caramel/60"
+                className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3 py-2.5 text-sm text-ink placeholder-[#77644d] outline-none focus:border-neon-caramel/60"
               />
               <p className="mt-2 flex items-start gap-2 rounded-lg border border-neon-caramel/30 bg-neon-caramel/10 px-3 py-2 text-[11px] leading-relaxed text-[#6b543a]">
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neon-caramel" />
@@ -174,7 +174,7 @@ export function RegistryPanel({ prefill }: { prefill?: string }) {
             </>
           ) : (
             <div className="grid gap-3">
-              <p className="text-sm text-[#97836a]">Connect your wallet on the QDay network to manage identity.</p>
+              <p className="text-sm text-[#77644d]">Connect your wallet on the QDay network to manage identity.</p>
               <div>
                 <WalletButton compact />
               </div>
@@ -205,13 +205,13 @@ export function RegistryPanel({ prefill }: { prefill?: string }) {
                     onChange={(e) => setAttestAddr(e.target.value)}
                     placeholder="0x… payee address"
                     spellCheck={false}
-                    className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3 py-2.5 font-mono text-xs text-ink placeholder-[#97836a] outline-none focus:border-neon-caramel/60"
+                    className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3 py-2.5 font-mono text-xs text-ink placeholder-[#77644d] outline-none focus:border-neon-caramel/60"
                   />
                   <input
                     value={attestName}
                     onChange={(e) => setAttestName(e.target.value)}
                     placeholder='verified name, e.g. "BS Mart"'
-                    className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3 py-2.5 text-sm text-ink placeholder-[#97836a] outline-none focus:border-neon-caramel/60"
+                    className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3 py-2.5 text-sm text-ink placeholder-[#77644d] outline-none focus:border-neon-caramel/60"
                   />
                 </div>
                 <Button
@@ -242,7 +242,7 @@ export function RegistryPanel({ prefill }: { prefill?: string }) {
                     value={revokeName}
                     onChange={(e) => setRevokeName(e.target.value)}
                     placeholder="name to revoke"
-                    className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3 py-2.5 text-sm text-ink placeholder-[#97836a] outline-none focus:border-neon-red/60"
+                    className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3 py-2.5 text-sm text-ink placeholder-[#77644d] outline-none focus:border-neon-red/60"
                   />
                   <Button
                     size="sm"
@@ -268,7 +268,7 @@ export function RegistryPanel({ prefill }: { prefill?: string }) {
               </div>
             </div>
           ) : (
-            <p className="text-sm leading-relaxed text-[#97836a]">
+            <p className="text-sm leading-relaxed text-[#77644d]">
               Verifiers endorse <span className="font-mono text-xs">address → name</span> pairs — a
               federated trust model (KYC providers, DAOs, marketplaces). The deployer is the first
               verifier; additional verifiers are added by the contract owner.

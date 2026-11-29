@@ -42,17 +42,19 @@ Every check and executed payment emits events → a permanent, verifiable audit 
 
 ---
 
-## ✅ Judging criteria — how we score 100
+## ✅ Judging criteria — how PaySentry addresses them
 
-| Criterion (weight) | How PaySentry addresses it |
+The live [DoraHacks page](https://dorahacks.io/hackathon/qday/detail) lists 7 criteria (no weights published):
+
+| Criterion | How PaySentry addresses it |
 |---|---|
-| **Innovation & originality (20)** | First trustless Confirmation-of-Payee for agent payments. Federated verifier attestations instead of a centralized name service. |
-| **Technical quality & platform integration (15)** | Zero-dependency Solidity (no OZ import risk), bounded-gas matching (64-char cap, two-row Levenshtein), reentrancy guards, custom errors, least-privilege sessions enforced at the execution layer, 28 Foundry tests incl. a fuzz test on the matcher. |
-| **UX & presentation (15)** | Live predicted-verdict chips as you type (client-side mirror of the contract logic), animated verdict cards, plain-language error toasts, wrong-network prompts, mobile-responsive light UI (warm white + wood brown) with the robot-cat mascot drifting in the hero background. |
-| **Real-world utility (15)** | Mirrors UK/EU CoP semantics that banks already run; targets APP-fraud / invoice-redirect scams and prompt-injected agent payments. Realistic merchant + agent workflow; contracts are a drop-in guard for any checkout or invoice flow. |
-| **Safety, trust & controls (15)** | Warn vs Enforce modes, agents always enforced, hard per-tx + lifetime caps, session expiry, instant revocation, no custodied funds (`transferFrom` straight payer→payee), full on-chain audit trail, no key material anywhere. |
-| **Demo clear & well-structured (10)** | A 6-step in-app guided demo (`/demo`) plus a scripted agent CLI (`scripts/agent.mjs`) that first *self-aborts* on a mismatch — then shows the guard reverting a forced attempt. Every step ends with an explorer link. |
-| **Documentation (10)** | This README: architecture diagram, per-contract spec, turnkey deploy steps, agent usage, known limitations, roadmap — plus an in-app docs page (`/docs`). |
+| **Real-world usefulness** | Mirrors UK CoP / EU VoP semantics that banks already run; targets APP-fraud, invoice-redirect scams, and prompt-injected agent payments. Realistic merchant + agent workflow; the guard is a drop-in for any checkout or invoice flow. |
+| **Technical Execution** | Zero-dependency Solidity (no OZ import risk), bounded-gas matching (64-char cap, two-row Levenshtein), reentrancy guards, custom errors, least-privilege sessions enforced at the execution layer, 28 Foundry tests incl. a fuzz test on the matcher. |
+| **User Experience** | Live predicted-verdict chips as you type (client-side mirror of the contract logic), animated verdict cards, plain-language error toasts, wrong-network prompts, mobile-responsive light UI (warm white + wood brown) with the robot-cat mascot drifting in the hero background. |
+| **Completeness** | The full flow works end-to-end on Aevum testnet, proven live: register → attest → check → guarded pay → agent session + agentPay. Register "PaySentry Agent" ([tx](https://explorer-test.qday.info/tx/0x3b1017507757c9a9cb89a63ea89bba35de6148ab953025a10fdbb69b8c91d130)), guarded pay to "paysentry" ([tx](https://explorer-test.qday.info/tx/0x66ce25c7e7c2f31fb60c32703ae714e2621cb405bb38cdd21a04df54f51a3aaa)), session 0 + agentPay ([tx](https://explorer-test.qday.info/tx/0xafe265a54a1fc4873f06ca1a870941f853a89610e87e8328daa9f905d087b0ff)). |
+| **Innovation & Creativity** | First trustless Confirmation-of-Payee for agent payments. Federated verifier attestations instead of a centralized name service, plus an MCP server (7 tools) so AI agents can check and pay through the guard themselves. |
+| **Code Quality** | Clean, documented, reproducible: this README (architecture, per-contract spec, turnkey deploy, known limitations), an in-app docs page (`/docs`), a pure-viem SDK (`sdk/`), Foundry tests, and a deploy script that reproduces the live deployment. Source is public in this repo; Blockscout verification of both contracts is linked from the submission. |
+| **Demo Quality** | A 6-step in-app guided demo (`/demo`) plus a scripted agent CLI (`scripts/agent.mjs`) that first *self-aborts* on a mismatch — then shows the guard reverting a forced attempt. Every step ends with an explorer link. A recorded demo video (max 5 min) is linked in the submission. |
 
 ---
 
@@ -212,7 +214,7 @@ Open **`/demo`** in the app — a 6-step guided flow with copy-paste commands:
 ## ⚠️ Known limitations & honest scope
 
 - **Blocked payments leave no audit-trail record.** In Enforce mode the guard emits `PaymentBlocked` / `AgentPaymentBlocked` and then reverts — and a revert wipes all logs of that call. The live "Blocked: 0" count is structural, not proof that nothing was ever blocked. The failed transaction itself remains on-chain by hash.
-- **Live usage is still thin.** As of 28 Nov 2026 the audit trail holds 38 events (3 checks, 3 payments, 32 registry); there are 0 attestations and no agent session has ever been created on-chain. Session guarantees rest on the Foundry suite only.
+- **Live usage is still thin, but growing.** As of 29 Nov 2026 the audit trail holds 46 events (6 checks, 6 payments — 5 direct guarded pays + 1 via agent session, 1 session creation, 33 registry). Three payees are named on-chain: "paysentry" (Attested, 1 attestation), "au" and "PaySentry Agent" (both SelfClaimed). Agent session #0 has been created and used for a live `agentPay` ([tx](https://explorer-test.qday.info/tx/0xafe265a54a1fc4873f06ca1a870941f853a89610e87e8328daa9f905d087b0ff)). More demo identities are being seeded — see the demo section above.
 - The verifier set is deployed-managed today — a real deployment would add verifier onboarding, staking/slash for attestations, and multi-party quorum.
 - Matching is ASCII-only and English-style; i18n normalization (Unicode folding, transliteration) is roadmap.
 - `checkPayee` compares against self-claimed + attested names; there is no KYC gate — trust derives from *who attests*, which is the point of the federated model.

@@ -129,7 +129,7 @@ export function SessionsPanel() {
                 onChange={(e) => setAgent(e.target.value)}
                 placeholder="0x… agent wallet"
                 spellCheck={false}
-                className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3 py-2.5 font-mono text-xs text-ink placeholder-[#97836a] outline-none focus:border-neon-caramel/60"
+                className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3 py-2.5 font-mono text-xs text-ink placeholder-[#77644d] outline-none focus:border-neon-caramel/60"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -163,7 +163,7 @@ export function SessionsPanel() {
             </div>
             {/* Presets — one tap, no typing */}
             <div>
-              <p className="mb-1.5 text-[11px] text-[#97836a]">Presets</p>
+              <p className="mb-1.5 text-[11px] text-[#77644d]">Presets</p>
               <div className="flex flex-wrap gap-2">
                 {[
                   { label: "Cautious · 1 / 10 / 7d", max: "1", cap: "10", d: "7" },
@@ -222,7 +222,7 @@ export function SessionsPanel() {
               <div className="glass rounded-2xl p-10 text-center">
                 <Bot className="mx-auto h-8 w-8 text-[#6b543a]" />
                 <p className="mt-3 text-sm font-medium text-[#6b543a]">No sessions yet</p>
-                <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-[#97836a]">
+                <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-[#77644d]">
                   {me
                     ? "Create your first agent session on the left — pick a preset, set the limits, and the guard enforces them on-chain."
                     : "Connect your wallet to see your sessions."}
@@ -306,7 +306,7 @@ function SessionCard({ id }: { id: bigint }) {
             transition={{ duration: 0.8, ease: "easeOut" }}
           />
         </div>
-        <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#97836a]">
+        <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#77644d]">
           <span>{pct}% of lifetime cap used</span>
           <span className="inline-flex items-center gap-1">
             <Clock className="h-3 w-3" /> {expired ? "expired" : durationLeft(expiry)}
@@ -328,7 +328,7 @@ function SessionCard({ id }: { id: bigint }) {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg border border-stone-900/5 bg-stone-900/[0.03] px-2.5 py-2">
-      <p className="text-[10px] uppercase tracking-wider text-[#97836a]">{label}</p>
+      <p className="text-[10px] uppercase tracking-wider text-[#77644d]">{label}</p>
       <p className="mt-0.5 font-mono text-sm text-ink">{value}</p>
     </div>
   );
@@ -338,7 +338,7 @@ function StatusChip({ active, expired }: { active: boolean; expired: boolean }) 
   const cls = !active
     ? "border-neon-red/40 bg-neon-red/10 text-neon-red"
     : expired
-      ? "border-slate-500/40 bg-[#97836a]/10 text-[#7d6a52]"
+      ? "border-slate-500/40 bg-[#77644d]/10 text-[#7d6a52]"
       : "border-neon-green/40 bg-neon-green/10 text-neon-green";
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${cls}`}>

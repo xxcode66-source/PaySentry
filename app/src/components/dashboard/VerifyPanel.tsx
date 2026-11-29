@@ -95,9 +95,9 @@ export function VerifyPanel({ prefill }: { prefill?: { address?: string; name?: 
             onChange={(e) => setAddress(e.target.value)}
             placeholder="0x…"
             spellCheck={false}
-            className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 font-mono text-xs text-ink placeholder-[#97836a] outline-none transition-colors focus:border-neon-caramel/60 focus:bg-ink-800"
+            className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 font-mono text-xs text-ink placeholder-[#77644d] outline-none transition-colors focus:border-neon-caramel/60 focus:bg-ink-800"
           />
-          <p className="mt-1 text-[11px] text-[#97836a]">
+          <p className="mt-1 text-[11px] text-[#77644d]">
             {!address
               ? "Paste any address."
               : valid
@@ -115,10 +115,10 @@ export function VerifyPanel({ prefill }: { prefill?: { address?: string; name?: 
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder='Your Name here'
-            className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 text-sm text-ink placeholder-[#97836a] outline-none transition-colors focus:border-neon-caramel/60 focus:bg-ink-800"
+            className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 text-sm text-ink placeholder-[#77644d] outline-none transition-colors focus:border-neon-caramel/60 focus:bg-ink-800"
           />
           <div className="mt-1 flex items-center gap-2">
-            <span className="text-[11px] text-[#97836a]">Live prediction:</span>
+            <span className="text-[11px] text-[#77644d]">Live prediction:</span>
             {dName.trim() && candidates.length > 0 ? (
               <VerdictPill result={predicted.result} size="sm" />
             ) : (
@@ -136,11 +136,11 @@ export function VerifyPanel({ prefill }: { prefill?: { address?: string; name?: 
           className="mt-5 grid items-stretch gap-2 sm:grid-cols-[1fr_auto_1fr]"
         >
           <div className="rounded-2xl border border-stone-900/10 bg-stone-900/[0.03] p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#97836a]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#77644d]">
               1 · You typed
             </p>
             <p className="mt-1.5 truncate text-base font-semibold text-ink">“{dName.trim()}”</p>
-            <p className="mt-0.5 text-[11px] text-[#97836a]">Name you intend to pay</p>
+            <p className="mt-0.5 text-[11px] text-[#77644d]">Name you intend to pay</p>
           </div>
           <div className="flex items-center justify-center">
             <span
@@ -151,20 +151,20 @@ export function VerifyPanel({ prefill }: { prefill?: { address?: string; name?: 
                     ? "border-neon-amber/40 bg-neon-amber/10 text-neon-amber"
                     : result !== undefined
                       ? "border-neon-red/40 bg-neon-red/10 text-neon-red"
-                      : "border-stone-900/10 bg-stone-900/5 text-[#97836a]"
+                      : "border-stone-900/10 bg-stone-900/5 text-[#77644d]"
               }`}
             >
               {result === 3 ? "✓" : result === 2 ? "~" : result !== undefined ? "✕" : "="}
             </span>
           </div>
           <div className="rounded-2xl border border-stone-900/10 bg-stone-900/[0.03] p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#97836a]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#77644d]">
               2 · Registered as
             </p>
             <p className="mt-1.5 truncate text-base font-semibold text-ink">
               {displayName ? `“${displayName}”` : "— not registered —"}
             </p>
-            <p className="mt-0.5 text-[11px] text-[#97836a]">
+            <p className="mt-0.5 text-[11px] text-[#77644d]">
               {displayName ? "On-chain identity for this address" : "No identity on-chain for this address"}
             </p>
           </div>
@@ -181,9 +181,9 @@ export function VerifyPanel({ prefill }: { prefill?: { address?: string; name?: 
         ) : result === undefined ? (
           <div className="flex flex-col items-center gap-2 py-2 text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-stone-900/10 bg-stone-900/5">
-              <Search className="h-5 w-5 text-[#97836a]" />
+              <Search className="h-5 w-5 text-[#77644d]" />
             </div>
-            <p className="text-sm text-[#97836a]">
+            <p className="text-sm text-[#77644d]">
               Enter an address and a name to run the check.
             </p>
             <p className="text-xs text-[#6b543a]">
@@ -194,7 +194,7 @@ export function VerifyPanel({ prefill }: { prefill?: { address?: string; name?: 
           <div>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <VerdictPill result={result} size="lg" />
-              <span className="text-[11px] text-[#97836a]">
+              <span className="text-[11px] text-[#77644d]">
                 {checkLoading && contractsConfigured && enabled
                   ? "querying chain…"
                   : contractsConfigured && enabled
@@ -209,26 +209,26 @@ export function VerifyPanel({ prefill }: { prefill?: { address?: string; name?: 
             {contractsConfigured && enabled && (
               <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-stone-900/10 pt-4 text-xs sm:grid-cols-4">
                 <div>
-                  <dt className="text-[#97836a]">Registry label</dt>
+                  <dt className="text-[#77644d]">Registry label</dt>
                   <dd className="mt-1 text-ink">{displayName || "—"}</dd>
                 </div>
                 <div>
-                  <dt className="text-[#97836a]">Identity level</dt>
+                  <dt className="text-[#77644d]">Identity level</dt>
                   <dd className="mt-1">{level !== undefined ? <LevelBadge level={level} /> : "—"}</dd>
                 </div>
                 <div>
-                  <dt className="text-[#97836a]">Verifier attestations</dt>
+                  <dt className="text-[#77644d]">Verifier attestations</dt>
                   <dd className="mt-1 text-ink">{attCount ?? "—"}</dd>
                 </div>
                 <div>
-                  <dt className="text-[#97836a]">Verdict (raw)</dt>
+                  <dt className="text-[#77644d]">Verdict (raw)</dt>
                   <dd className="mt-1 font-mono text-ink">{MATCH_LABELS[result]} ({result})</dd>
                 </div>
               </dl>
             )}
 
             {candidates.length > 1 && (
-              <p className="mt-4 text-[11px] text-[#97836a]">
+              <p className="mt-4 text-[11px] text-[#77644d]">
                 Accepted names: {candidates.filter(Boolean).map((c) => `“${c}”`).join(", ")}
               </p>
             )}
@@ -253,7 +253,7 @@ export function VerifyPanel({ prefill }: { prefill?: { address?: string; name?: 
                 </Link>
               )}
               {valid && name.trim() && result !== undefined && result < 2 && (
-                <span className="text-xs text-[#97836a]">
+                <span className="text-xs text-[#77644d]">
                   Verdict is {MATCH_LABELS[result]} — paying in Enforce mode would revert; use Warn mode in the Pay tab.
                 </span>
               )}
@@ -263,7 +263,7 @@ export function VerifyPanel({ prefill }: { prefill?: { address?: string; name?: 
       </motion.div>
 
       {!contractsConfigured && (
-        <p className="mt-4 text-xs leading-relaxed text-[#97836a]">
+        <p className="mt-4 text-xs leading-relaxed text-[#77644d]">
           Contracts aren&apos;t configured yet, so this panel runs the exact same matching logic in
           your browser (the TypeScript mirror of <code className="font-mono">PayeeRegistry.checkPayee</code>).
           After deploy, verdicts come straight from the chain.
@@ -274,7 +274,7 @@ export function VerifyPanel({ prefill }: { prefill?: { address?: string; name?: 
       {/* Side panel — verdict guide + a real example to try */}
       <aside className="space-y-4">
         <div className="rounded-2xl border border-stone-900/10 bg-stone-900/[0.02] p-5">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#97836a]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#77644d]">
             What each verdict means
           </p>
           <ul className="mt-3 space-y-3">
@@ -292,7 +292,7 @@ export function VerifyPanel({ prefill }: { prefill?: { address?: string; name?: 
           </ul>
         </div>
         <div className="rounded-2xl border border-stone-900/10 bg-stone-900/[0.02] p-5">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#97836a]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#77644d]">
             Try a real example
           </p>
           <p className="mt-2 text-xs leading-relaxed text-[#6b543a]">

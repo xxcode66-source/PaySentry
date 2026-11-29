@@ -134,7 +134,7 @@ export function HomePanel() {
                     {/* Sample preview — grayscale + labeled header so it reads
                         as a placeholder example, never as your own identity */}
                     <div className="mt-3 rounded-xl border border-dashed border-stone-900/15 bg-ink-900/50 px-3 py-2.5 opacity-75 grayscale">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#97836a]">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#77644d]">
                         Sample identity
                       </p>
                       <div className="mt-2 flex items-center gap-3">
@@ -145,12 +145,12 @@ export function HomePanel() {
                           <span className="block truncate text-sm font-semibold text-[#6b543a]">
                             “au”
                           </span>
-                          <span className="block font-mono text-[11px] text-[#97836a]">
+                          <span className="block font-mono text-[11px] text-[#77644d]">
                             0x9f25…ef94 · 1 tUSD8 · 24 Nov 2026
                           </span>
                         </span>
                       </div>
-                      <p className="mt-2 text-[11px] leading-relaxed text-[#97836a]">
+                      <p className="mt-2 text-[11px] leading-relaxed text-[#77644d]">
                         A real on-chain identity, shown as an example.
                       </p>
                     </div>
@@ -194,11 +194,11 @@ export function HomePanel() {
               registered ? (
                 <>
                   <span className="text-[#7d6a52]">
-                    <span className="text-[#97836a]">Attestations · </span>
+                    <span className="text-[#77644d]">Attestations · </span>
                     {attCount ?? 0}
                   </span>
                   <span className="text-[#7d6a52]">
-                    <span className="text-[#97836a]">Network · </span>
+                    <span className="text-[#77644d]">Network · </span>
                     QDay Aevum
                   </span>
                 </>
@@ -265,7 +265,7 @@ export function HomePanel() {
       <div className="mt-6">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Wallet className="h-4 w-4 text-[#97836a]" />
+            <Wallet className="h-4 w-4 text-[#77644d]" />
             <h3 className="font-display text-sm font-semibold text-ink">Your assets</h3>
             <span className="rounded-full bg-stone-900/5 px-2 py-0.5 text-[11px] text-[#7d6a52]">
               2 tokens · QDay Aevum
@@ -328,7 +328,7 @@ export function HomePanel() {
       </div>
 
       {!contractsConfigured && (
-        <p className="mt-4 text-xs text-[#97836a]">
+        <p className="mt-4 text-xs text-[#77644d]">
           Deploy the contracts and set <code className="font-mono">NEXT_PUBLIC_*</code> addresses to load live balances.
         </p>
       )}
@@ -397,7 +397,7 @@ function AssetCard({
             </span>
             <div>
               <p className="text-sm font-semibold text-ink">{symbol}</p>
-              <p className="text-[11px] text-[#97836a]">
+              <p className="text-[11px] text-[#77644d]">
                 {name} · {desc}
               </p>
             </div>
@@ -408,9 +408,9 @@ function AssetCard({
         </div>
         <p className="mt-5 font-display text-4xl font-semibold tabular-nums tracking-tight text-ink">
           {valueStr}
-          <span className="ml-2 text-base font-medium text-[#97836a]">{symbol}</span>
+          <span className="ml-2 text-base font-medium text-[#77644d]">{symbol}</span>
         </p>
-        <div className="mt-4 flex items-center justify-between border-t border-stone-900/5 pt-3 text-[11px] text-[#97836a]">
+        <div className="mt-4 flex items-center justify-between border-t border-stone-900/5 pt-3 text-[11px] text-[#77644d]">
           <span>{tokenAddrLabel}</span>
           {tokenAddr ? (
             <span className="font-mono">{shortAddr(tokenAddr, 6)}</span>
@@ -444,7 +444,7 @@ function QuickAction({
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold text-ink">{title}</span>
-        <span className="block text-[11px] text-[#97836a]">{desc}</span>
+        <span className="block text-[11px] text-[#77644d]">{desc}</span>
       </span>
       <ArrowRight className="h-4 w-4 shrink-0 text-[#6b543a] transition group-hover:translate-x-0.5 group-hover:text-neon-caramel" />
     </Link>

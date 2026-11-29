@@ -84,7 +84,7 @@ export function Card({
 // ---------------------------------------------------------------- VerdictPill
 
 const VERDICT_STYLES: Record<number, string> = {
-  0: "bg-[#97836a]/10 text-[#7d6a52] border-slate-500/30",
+  0: "bg-[#77644d]/10 text-[#7d6a52] border-slate-500/30",
   1: "bg-neon-red/10 text-neon-red border-neon-red/40",
   2: "bg-neon-amber/10 text-neon-amber border-neon-amber/40",
   3: "bg-neon-green/10 text-neon-green border-neon-green/40",
@@ -178,11 +178,11 @@ export function TextInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className={`w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 text-sm text-ink placeholder-[#97836a] outline-none transition-colors focus:border-neon-caramel/60 focus:bg-ink-800 max-sm:min-h-[44px] ${
+        className={`w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 text-sm text-ink placeholder-[#77644d] outline-none transition-colors focus:border-neon-caramel/60 focus:bg-ink-800 max-sm:min-h-[44px] ${
           mono ? "font-mono text-xs" : ""
         }`}
       />
-      {hint && <p className="mt-1 text-[11px] text-[#97836a]">{hint}</p>}
+      {hint && <p className="mt-1 text-[11px] text-[#77644d]">{hint}</p>}
     </div>
   );
 }

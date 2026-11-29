@@ -7,7 +7,7 @@ export default function DashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center text-sm text-[#97836a]">
+        <div className="flex min-h-screen items-center justify-center text-sm text-[#77644d]">
           loading console…
         </div>
       }

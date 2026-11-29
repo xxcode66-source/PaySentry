@@ -144,7 +144,7 @@ export function PayPanel({ prefill }: { prefill?: { address?: string; name?: str
               onChange={(e) => setPayee(e.target.value)}
               placeholder="0x…"
               spellCheck={false}
-              className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 font-mono text-xs text-ink placeholder-[#97836a] outline-none focus:border-neon-caramel/60 focus:bg-ink-800"
+              className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 font-mono text-xs text-ink placeholder-[#77644d] outline-none focus:border-neon-caramel/60 focus:bg-ink-800"
             />
           </div>
           <div>
@@ -154,7 +154,7 @@ export function PayPanel({ prefill }: { prefill?: { address?: string; name?: str
               onChange={(e) => setAmount(e.target.value)}
               placeholder="10.00"
               inputMode="decimal"
-              className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 text-sm text-ink placeholder-[#97836a] outline-none focus:border-neon-caramel/60 focus:bg-ink-800"
+              className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 text-sm text-ink placeholder-[#77644d] outline-none focus:border-neon-caramel/60 focus:bg-ink-800"
             />
             {amount && !parsed && (
               <p className="mt-1 text-[11px] text-neon-red">Invalid amount.</p>
@@ -164,16 +164,16 @@ export function PayPanel({ prefill }: { prefill?: { address?: string; name?: str
 
         <div>
           <label className="mb-1.5 block text-xs font-medium text-[#6b543a]">
-            Payee name as intended <span className="text-[#97836a]">(checked against the registry)</span>
+            Payee name as intended <span className="text-[#77644d]">(checked against the registry)</span>
           </label>
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder='Your Name here'
-            className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 text-sm text-ink placeholder-[#97836a] outline-none focus:border-neon-caramel/60 focus:bg-ink-800"
+            className="w-full rounded-xl border border-stone-900/10 bg-ink-800/70 px-3.5 py-2.5 text-sm text-ink placeholder-[#77644d] outline-none focus:border-neon-caramel/60 focus:bg-ink-800"
           />
           <div className="mt-1.5 flex items-center gap-2">
-            <span className="text-[11px] text-[#97836a]">Predicted verdict:</span>
+            <span className="text-[11px] text-[#77644d]">Predicted verdict:</span>
             {name.trim() && candidates.length > 0 ? (
               <VerdictPill result={predicted.result} size="sm" />
             ) : (
@@ -206,40 +206,40 @@ export function PayPanel({ prefill }: { prefill?: { address?: string; name?: str
             animate={{ opacity: 1, y: 0 }}
             className="rounded-2xl border border-stone-900/10 bg-stone-900/[0.03] p-5"
           >
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#97836a]">
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#77644d]">
               Order summary
             </p>
             <dl className="grid gap-2.5 text-sm sm:grid-cols-2">
               <div className="flex items-center justify-between gap-3">
-                <dt className="text-[#97836a]">Paying</dt>
+                <dt className="text-[#77644d]">Paying</dt>
                 <dd className="font-display text-lg font-semibold tabular-nums text-ink">
                   {formatUsd(parsed)} <span className="text-sm text-[#7d6a52]">tUSD8</span>
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="text-[#97836a]">To</dt>
+                <dt className="text-[#77644d]">To</dt>
                 <dd className="truncate font-mono text-xs text-ink" title={payee}>
                   {shortAddr(payee)} {name.trim() && <span className="text-[#7d6a52]">· “{name.trim()}”</span>}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="text-[#97836a]">Mode</dt>
+                <dt className="text-[#77644d]">Mode</dt>
                 <dd className="font-medium text-ink">
                   {mode === 1 ? "Enforce — reverts on mismatch" : "Warn — proceeds, flagged on audit"}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="text-[#97836a]">Predicted verdict</dt>
+                <dt className="text-[#77644d]">Predicted verdict</dt>
                 <dd>
                   {name.trim() && candidates.length > 0 ? (
                     <VerdictPill result={predicted.result} size="sm" />
                   ) : (
-                    <span className="text-xs text-[#97836a]">—</span>
+                    <span className="text-xs text-[#77644d]">—</span>
                   )}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="text-[#97836a]">Your balance</dt>
+                <dt className="text-[#77644d]">Your balance</dt>
                 <dd
                   className={`font-mono text-xs ${
                     (balance ?? 0n) >= parsed ? "text-neon-green" : "text-neon-red"
@@ -250,7 +250,7 @@ export function PayPanel({ prefill }: { prefill?: { address?: string; name?: str
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="text-[#97836a]">Guard allowance</dt>
+                <dt className="text-[#77644d]">Guard allowance</dt>
                 <dd className="font-mono text-xs text-ink">
                   {formatUsd(allowance)}
                   {needsApproval && <span className="text-neon-amber"> · approval needed</span>}
@@ -293,7 +293,7 @@ export function PayPanel({ prefill }: { prefill?: { address?: string; name?: str
                 <p className="font-display font-semibold">{blocked.title}</p>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-[#6b543a]">{blocked.desc}</p>
-              <p className="mt-2 text-xs text-[#97836a]">
+              <p className="mt-2 text-xs text-[#77644d]">
                 The revert is permanent, public evidence that this payment attempt was stopped — see the{" "}
                 <Link href="/dashboard?tab=audit" className="text-neon-caramel hover:underline">
                   Audit tab
@@ -339,7 +339,7 @@ export function PayPanel({ prefill }: { prefill?: { address?: string; name?: str
       {/* Side panel — how the guard works */}
       <aside className="space-y-4">
         <div className="rounded-2xl border border-stone-900/10 bg-stone-900/[0.02] p-5">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#97836a]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#77644d]">
             How the guard works
           </p>
           <ol className="mt-3 space-y-3">
@@ -361,7 +361,7 @@ export function PayPanel({ prefill }: { prefill?: { address?: string; name?: str
           </ol>
         </div>
         <div className="rounded-2xl border border-stone-900/10 bg-stone-900/[0.02] p-5">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#97836a]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#77644d]">
             Blocked attempts are evidence
           </p>
           <p className="mt-2 text-xs leading-relaxed text-[#6b543a]">
@@ -404,7 +404,7 @@ function ModeCard({
       }`}
     >
       <div className="flex items-center gap-2">
-        <ShieldCheck className={`h-4 w-4 ${active ? "text-neon-caramel" : "text-[#97836a]"}`} />
+        <ShieldCheck className={`h-4 w-4 ${active ? "text-neon-caramel" : "text-[#77644d]"}`} />
         <span className={`text-sm font-semibold ${active ? "text-ink" : "text-[#6b543a]"}`}>{title}</span>
         {badge && (
           <span className="rounded-full border border-neon-green/40 bg-neon-green/10 px-2 py-0.5 text-[10px] text-neon-green">

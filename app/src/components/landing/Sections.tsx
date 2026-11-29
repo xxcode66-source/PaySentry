@@ -107,7 +107,7 @@ const VERDICT_ROW = [
   { label: "FULL MATCH", cls: "border-neon-green/40 bg-neon-green/10 text-neon-green", icon: "✓" },
   { label: "CLOSE MATCH", cls: "border-neon-amber/40 bg-neon-amber/10 text-neon-amber", icon: "⚠" },
   { label: "NO MATCH", cls: "border-neon-red/40 bg-neon-red/10 text-neon-red", icon: "✕" },
-  { label: "NOT FOUND", cls: "border-slate-500/40 bg-[#97836a]/10 text-[#7d6a52]", icon: "?" },
+  { label: "NOT FOUND", cls: "border-slate-500/40 bg-[#77644d]/10 text-[#7d6a52]", icon: "?" },
 ];
 
 export function HowItWorks() {
@@ -201,7 +201,7 @@ function FlowNode({
       </div>
       <div>
         <p className="text-sm font-semibold text-ink">{label}</p>
-        <p className="text-xs text-[#97836a]">{sub}</p>
+        <p className="text-xs text-[#77644d]">{sub}</p>
       </div>
     </div>
   );
@@ -318,7 +318,7 @@ export function BuiltOn() {
           ].map((c) => (
             <StaggerItem key={c.k}>
               <div className="glass rounded-xl p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#97836a]">{c.k}</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#77644d]">{c.k}</p>
                 <p className="mt-1.5 break-all font-mono text-sm text-neon-caramel">{c.v}</p>
               </div>
             </StaggerItem>
@@ -331,7 +331,7 @@ export function BuiltOn() {
               <p className="text-sm text-[#6b543a]">
                 Try it yourself — grab test tokens from the faucet and follow the guided demo. All
                 settlement uses tUSD8
-                <span className="ml-1 font-mono text-xs text-[#97836a]">({TUSD8_ADDRESS.slice(0, 14)}…)</span>.
+                <span className="ml-1 font-mono text-xs text-[#77644d]">({TUSD8_ADDRESS.slice(0, 14)}…)</span>.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
