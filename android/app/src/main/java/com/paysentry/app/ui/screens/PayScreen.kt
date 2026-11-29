@@ -10,11 +10,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -31,17 +33,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.paysentry.app.data.MatchResult
 import com.paysentry.app.ui.PaySentryViewModel
 import com.paysentry.app.ui.components.GlassCard
 import com.paysentry.app.ui.components.GradientButton
 import com.paysentry.app.ui.components.InfoRow
 import com.paysentry.app.ui.components.PayInput
 import com.paysentry.app.ui.components.ScreenHeader
-import com.paysentry.app.ui.theme.Cyan
+import com.paysentry.app.ui.theme.Entrance
+import com.paysentry.app.ui.theme.Caramel
+import com.paysentry.app.ui.theme.CaramelDark
+import com.paysentry.app.ui.theme.CardBorder
 import com.paysentry.app.ui.theme.Green
 import com.paysentry.app.ui.theme.Red
 import com.paysentry.app.ui.theme.TextMuted
 import com.paysentry.app.ui.theme.TextPrimary
+import com.paysentry.app.ui.theme.TextSecondary
+import com.paysentry.app.ui.theme.WarmWhite
 import java.math.BigInteger
 
 @Composable
@@ -54,12 +62,14 @@ fun PayScreen(vm: PaySentryViewModel) {
     val wallet by vm.wallet.collectAsState()
     val balance by vm.tusd8.collectAsState()
     val toast by vm.toast.collectAsState()
+    val verdict by vm.verdict.collectAsState()
+    val checking by vm.checking.collectAsState()
 
     Column(
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .background(Color(0xFF05070D))
+            .background(WarmWhite)
             .padding(20.dp)
     ) {
         ScreenHeader(
@@ -68,43 +78,48 @@ fun PayScreen(vm: PaySentryViewModel) {
         )
 
         // balance strip
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
-            color = Color(0xFF0A0E1A),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0x1A22D3EE)),
-        ) {
-            Row(
-                Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+        Entrance(delayMs = 0) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                color = Color.White,
+                border = androidx.compose.foundation.BorderStroke(1.dp, CardBorder),
+                shadowElevation = 2.dp,
             ) {
-                Column {
-                    Text("AVAILABLE", fontSize = 9.sp, letterSpacing = 2.sp, color = TextMuted, fontWeight = FontWeight.Bold)
+                Row(
+                    Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column {
+                        Text("AVAILABLE", fontSize = 9.sp, letterSpacing = 2.sp, color = TextSecondary, fontWeight = FontWeight.Bold)
+                        Text(
+                            formatUsd(balance) + " tUSD8",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = CaramelDark,
+                        )
+                    }
                     Text(
-                        formatUsd(balance) + " tUSD8",
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Cyan,
+                        "tUSD8 · ERC-20",
+                        fontSize = 11.sp,
+                        color = TextSecondary,
                     )
                 }
-                Text(
-                    "tUSD8 · ERC-20",
-                    fontSize = 11.sp,
-                    color = TextMuted,
-                )
             }
         }
 
         Spacer(Modifier.height(16.dp))
 
-        GlassCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp)) {
-                PayInput(payee, { payee = it }, "Payee address", "0x…", monospace = true)
-                Spacer(Modifier.height(12.dp))
-                PayInput(name, { name = it }, "Payee name as intended", "Your Name here")
-                Spacer(Modifier.height(12.dp))
-                PayInput(amount, { amount = it }, "Amount (tUSD8)", "10.00")
+        Entrance(delayMs = 60) {
+            GlassCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp)) {
+                    PayInput(payee, { payee = it }, "Payee address", "0x…", monospace = true)
+                    Spacer(Modifier.height(12.dp))
+                    PayInput(name, { name = it }, "Payee name as intended", "Your Name here")
+                    Spacer(Modifier.height(12.dp))
+                    PayInput(amount, { amount = it }, "Amount (tUSD8)", "10.00")
+                }
             }
         }
 
@@ -147,6 +162,8 @@ fun PayScreen(vm: PaySentryViewModel) {
             onClick = {
                 val w = amountWei ?: return@GradientButton
                 if (wallet != null && payee.isNotBlank() && name.isNotBlank() && w > BigInteger.ZERO) {
+                    // Run the CoP check first so the dialog can show the verdict.
+                    vm.checkPayee(payee, name)
                     confirmSend = true
                 }
             },
@@ -155,7 +172,7 @@ fun PayScreen(vm: PaySentryViewModel) {
 
         if (wallet == null) {
             Spacer(Modifier.height(8.dp))
-            Text("Connect a wallet to pay.", color = TextMuted, style = MaterialTheme.typography.bodyMedium)
+            Text("Connect a wallet to pay.", color = TextSecondary, style = MaterialTheme.typography.bodyMedium)
         }
 
         if (toast != null) {
@@ -171,7 +188,7 @@ fun PayScreen(vm: PaySentryViewModel) {
                 Text(
                     toast ?: "",
                     Modifier.padding(14.dp),
-                    color = if (toast?.startsWith("✓") == true) Green else Red,
+                    color = if (toast?.startsWith("✓") == true) Color(0xFF0E7A4D) else Red,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
                 )
@@ -181,15 +198,47 @@ fun PayScreen(vm: PaySentryViewModel) {
     }
 
     // ---- payment confirmation dialog ----
+    // Shows the real details BEFORE anything is sent: payee, expected name,
+    // live CoP verdict, amount, and Warn/Enforce. Cancel sends nothing.
+    // Confirming then shows the wallet's own prompt (WalletConnect) or signs
+    // locally (in-app wallet) — one in-app dialog covers the whole action,
+    // including a one-time token approval if the allowance is insufficient.
     if (confirmSend) {
         AlertDialog(
             onDismissRequest = { confirmSend = false },
             title = { Text(if (enforce) "Send payment? (Enforced)" else "Send payment? (Warn)") },
             text = {
-                Text(
-                    "Send $amount tUSD8 to\n\"$name\"\n(${payee.take(10)}…)?\n\n" +
-                        if (enforce) "The CoP check runs on-chain — a name mismatch reverts before any token moves." else "Warn mode pays even on mismatch, but flags it on the audit trail."
-                )
+                Column {
+                    InfoRow("Payee", payee.take(10) + "…" + payee.takeLast(4))
+                    InfoRow("Expected name", name)
+                    if (checking) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = CaramelDark)
+                            Spacer(Modifier.width(8.dp))
+                            Text("Checking identity…", color = TextSecondary, style = MaterialTheme.typography.bodyMedium)
+                        }
+                    } else if (verdict != null) {
+                        val v = verdict!!
+                        InfoRow(
+                            "CoP verdict",
+                            v.label + if (v.matchedAs.isNotBlank()) " (${v.matchedAs})" else "",
+                            valueColor = when (v.result) {
+                                MatchResult.FULL_MATCH -> Color(0xFF0E7A4D)
+                                MatchResult.CLOSE_MATCH -> Color(0xFF8A5A00)
+                                else -> Red
+                            },
+                        )
+                    }
+                    InfoRow("Amount", "$amount tUSD8")
+                    InfoRow("Mode", if (enforce) "Enforce" else "Warn")
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        if (enforce) "The CoP check runs on-chain — a name mismatch reverts before any token moves."
+                        else "Warn mode pays even on mismatch, but flags it on the audit trail.",
+                        color = TextSecondary,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
             },
             confirmButton = {
                 TextButton(onClick = {
@@ -199,7 +248,7 @@ fun PayScreen(vm: PaySentryViewModel) {
                     }.getOrNull()
                     if (w != null) vm.guardPay(payee, name, w, enforce)
                     confirmSend = false
-                }) { Text("Confirm") }
+                }) { Text("Confirm", color = CaramelDark) }
             },
             dismissButton = {
                 TextButton(onClick = { confirmSend = false }) { Text("Cancel") }
@@ -221,17 +270,18 @@ private fun ModeCard(
         onClick = onClick,
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
-        color = if (active) Cyan.copy(alpha = 0.14f) else Color(0xFF0A0E1A),
+        color = if (active) Caramel.copy(alpha = 0.18f) else Color.White,
         border = androidx.compose.foundation.BorderStroke(
             1.dp,
-            if (active) Cyan else Color(0x1AFFFFFF),
+            if (active) CaramelDark else CardBorder,
         ),
+        shadowElevation = if (active) 2.dp else 0.dp,
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     title,
-                    color = if (active) Cyan else TextPrimary,
+                    color = if (active) CaramelDark else TextPrimary,
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
                     letterSpacing = 1.sp,
@@ -240,13 +290,13 @@ private fun ModeCard(
                     Spacer(Modifier.width(6.dp))
                     Text(
                         "★",
-                        color = if (active) Cyan else TextMuted,
+                        color = if (active) CaramelDark else TextMuted,
                         fontSize = 12.sp,
                     )
                 }
             }
             Spacer(Modifier.height(4.dp))
-            Text(desc, fontSize = 11.sp, color = TextMuted)
+            Text(desc, fontSize = 11.sp, color = TextSecondary)
         }
     }
 }

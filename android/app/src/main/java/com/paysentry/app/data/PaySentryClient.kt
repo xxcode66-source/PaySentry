@@ -11,13 +11,29 @@ import org.web3j.abi.datatypes.Function
 import org.web3j.abi.datatypes.Type
 import org.web3j.abi.datatypes.Utf8String
 import org.web3j.abi.datatypes.generated.Uint256
-import org.web3j.crypto.Credentials
 import org.web3j.protocol.Web3j
 import org.web3j.protocol.core.DefaultBlockParameterName
 import org.web3j.protocol.core.methods.request.Transaction
 import org.web3j.protocol.http.HttpService
-import org.web3j.tx.gas.DefaultGasProvider
 import java.math.BigInteger
+
+/**
+ * How a transaction gets signed and sent. Two implementations exist and the
+ * client does not care which one is active:
+ * - [WalletConnectSigner] — `eth_sendTransaction` to the user's wallet app,
+ *   which shows its own confirmation prompt.
+ * - [LocalWalletSigner] — local signing with the in-app wallet's key (held
+ *   only in memory; the seed lives encrypted in the Keystore).
+ *
+ * Every write is gated behind an in-app confirmation dialog in the UI before
+ * [sendTransaction] is ever called — cancelling the dialog sends nothing.
+ */
+interface TxSigner {
+    val address: String
+
+    /** Sends a transaction (from = [address]) and returns the tx hash. Suspends until the wallet confirms or rejects. */
+    suspend fun sendTransaction(to: String, data: String, value: BigInteger = BigInteger.ZERO): String
+}
 
 /**
  * Thin web3j wrapper around PaySentry's contracts.
@@ -25,23 +41,20 @@ import java.math.BigInteger
  * Uses raw contract calls (Function + eth_call) rather than generated Java wrappers.
  * Output parameters use anonymous `TypeReference<T>()` objects — the idiomatic web3j
  * pattern that avoids Kotlin generic-inference issues with `TypeReference.create(Class)`.
+ *
+ * Reads stay on web3j `eth_call`. Writes go through the active [TxSigner] —
+ * this class holds NO private key anymore.
  */
-class PaySentryClient(
-    private var privateKey: String? = null,
-) {
-    private val web3j: Web3j = Web3j.build(HttpService(ChainConfig.RPC_URL))
+class PaySentryClient {
+    internal val web3j: Web3j = Web3j.build(HttpService(ChainConfig.RPC_URL))
 
-    private val fromAddress: String?
-        get() = privateKey?.let { Credentials.create(it).address }
+    private var signer: TxSigner? = null
 
-    private val credentials: Credentials?
-        get() = privateKey?.let { Credentials.create(it) }
-
-    fun setPrivateKey(key: String?) {
-        privateKey = key
+    fun setSigner(s: TxSigner?) {
+        signer = s
     }
 
-    fun address(): String? = fromAddress
+    fun address(): String? = signer?.address
 
     // ------------------------------------------------------------------ registry
 
@@ -142,7 +155,7 @@ class PaySentryClient(
 
     /** registerPayee(displayName) */
     suspend fun registerPayee(displayName: String): String = withContext(Dispatchers.IO) {
-        requireNotNull(credentials) { "Wallet not configured" }
+        requireNotNull(signer) { "Wallet not connected" }
         val fn = Function(
             "registerPayee",
             listOf<Type<*>>(Utf8String(displayName)),
@@ -153,7 +166,7 @@ class PaySentryClient(
 
     /** attest(payee, name) — verifier only */
     suspend fun attest(payee: String, name: String): String = withContext(Dispatchers.IO) {
-        requireNotNull(credentials) { "Wallet not configured" }
+        requireNotNull(signer) { "Wallet not connected" }
         val fn = Function(
             "attest",
             listOf<Type<*>>(Address(payee), Utf8String(name)),
@@ -169,7 +182,7 @@ class PaySentryClient(
         amountWei: BigInteger,
         enforce: Boolean = true,
     ): GuardedPaymentResult = withContext(Dispatchers.IO) {
-        requireNotNull(credentials) { "Wallet not configured" }
+        requireNotNull(signer) { "Wallet not connected" }
 
         val verdict = checkPayee(payee, name)
         val bad = verdict.result.isBad
@@ -177,7 +190,10 @@ class PaySentryClient(
             return@withContext GuardedPaymentResult(verdict, paid = false, txHash = null)
         }
 
-        approve(ChainConfig.TUSD8_ADDRESS, ChainConfig.GUARD_ADDRESS, amountWei)
+        // Only approve when the current allowance is insufficient — with a
+        // wallet app every approve is an extra confirmation prompt, so avoid
+        // the unconditional approve the old code sent on every payment.
+        ensureAllowance(ChainConfig.TUSD8_ADDRESS, ChainConfig.GUARD_ADDRESS, amountWei)
 
         val fn = Function(
             "executeGuarded",
@@ -201,9 +217,9 @@ class PaySentryClient(
         capTotalWei: BigInteger,
         durationSeconds: Long,
     ): String = withContext(Dispatchers.IO) {
-        requireNotNull(credentials) { "Wallet not configured" }
+        requireNotNull(signer) { "Wallet not connected" }
 
-        approve(ChainConfig.TUSD8_ADDRESS, ChainConfig.GUARD_ADDRESS, capTotalWei)
+        ensureAllowance(ChainConfig.TUSD8_ADDRESS, ChainConfig.GUARD_ADDRESS, capTotalWei)
 
         val fn = Function(
             "createSession",
@@ -221,7 +237,7 @@ class PaySentryClient(
     }
 
     suspend fun revokeSession(id: Long): String = withContext(Dispatchers.IO) {
-        requireNotNull(credentials) { "Wallet not configured" }
+        requireNotNull(signer) { "Wallet not connected" }
         val fn = Function(
             "revokeSession",
             listOf<Type<*>>(Uint256(BigInteger.valueOf(id))),
@@ -245,12 +261,32 @@ class PaySentryClient(
     suspend fun tusd8Balance(owner: String): BigInteger =
         balanceOf(ChainConfig.TUSD8_ADDRESS, owner)
 
+    /** allowance(owner, spender) via eth_call. */
+    suspend fun allowance(token: String, owner: String, spender: String): BigInteger =
+        withContext(Dispatchers.IO) {
+            val fn = Function(
+                "allowance",
+                listOf<Type<*>>(Address(owner), Address(spender)),
+                listOf<TypeReference<*>>(object : TypeReference<Uint256>() {}),
+            )
+            val decoded = read(fn, token)
+            (decoded.getOrNull(0) as? Uint256)?.value ?: BigInteger.ZERO
+        }
+
     // ------------------------------------------------------------------ internals
 
-    private suspend fun approve(token: String, spender: String, amount: BigInteger) {
+    /**
+     * Approves [spender] only when the current allowance is below [amount].
+     * Approves MaxUint256 once, so later payments/sessions need no further
+     * approve prompt. The approve itself is covered by the same in-app
+     * confirmation dialog as the action that triggered it.
+     */
+    private suspend fun ensureAllowance(token: String, spender: String, amount: BigInteger) {
+        val owner = requireNotNull(signer?.address) { "Wallet not connected" }
+        if (allowance(token, owner, spender) >= amount) return
         val fn = Function(
             "approve",
-            listOf<Type<*>>(Address(spender), Uint256(amount)),
+            listOf<Type<*>>(Address(spender), Uint256(MAX_UINT256)),
             listOf<TypeReference<*>>(object : TypeReference<Bool>() {}),
         )
         send(fn, token)
@@ -258,7 +294,7 @@ class PaySentryClient(
 
     private suspend fun read(fn: Function, to: String): List<Type<*>> {
         val tx = Transaction.createEthCallTransaction(
-            fromAddress ?: "0x0000000000000000000000000000000000000000",
+            signer?.address ?: "0x0000000000000000000000000000000000000000",
             to,
             FunctionEncoder.encode(fn),
         )
@@ -267,40 +303,19 @@ class PaySentryClient(
         return FunctionReturnDecoder.decode(resp.value, fn.outputParameters)
     }
 
+    /** Sends the encoded call through the active signer (wallet app prompt, or local in-app signing). */
     private suspend fun send(fn: Function, to: String): String {
-        val cred = requireNotNull(credentials)
-        val encoded = FunctionEncoder.encode(fn)
-
-        // Get the next nonce for this account.
-        val nonce = web3j
-            .ethGetTransactionCount(cred.address, DefaultBlockParameterName.PENDING)
-            .send()
-            .transactionCount
-
-        // Build + sign the raw transaction ourselves. We derive the hash from the
-        // signed bytes via keccak256, so we never depend on the RPC returning one.
-        val rawTx = org.web3j.crypto.RawTransaction.createTransaction(
-            nonce,
-            DefaultGasProvider.GAS_PRICE,
-            DefaultGasProvider.GAS_LIMIT,
-            to,
-            BigInteger.ZERO,
-            encoded,
-        )
-        val signed = org.web3j.crypto.TransactionEncoder.signMessage(rawTx, cred)
-        // Tx hash = keccak256 of the signed raw transaction bytes.
-        val txHash = org.web3j.utils.Numeric.toHexString(
-            org.web3j.crypto.Hash.sha3(signed)
-        )
-        val rawHex = org.web3j.utils.Numeric.toHexString(signed)
-
-        // Submit to the mempool. Even if the response omits the hash, we already have it.
-        web3j.ethSendRawTransaction(rawHex).send()
-        return txHash
+        val s = requireNotNull(signer) { "Wallet not connected" }
+        return s.sendTransaction(to, FunctionEncoder.encode(fn))
     }
 
     /** Read the native token (tQDAY) balance for an address. */
     suspend fun nativeBalance(owner: String): BigInteger = withContext(Dispatchers.IO) {
         web3j.ethGetBalance(owner, DefaultBlockParameterName.LATEST).send().balance
+    }
+
+    companion object {
+        /** 2^256 - 1 — one-time max approval so later writes skip the approve prompt. */
+        val MAX_UINT256: BigInteger = BigInteger.TWO.pow(256).subtract(BigInteger.ONE)
     }
 }

@@ -16,6 +16,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Reown AppKit installation docs list jitpack alongside mavenCentral.
+        maven { url = uri("https://jitpack.io") }
     }
 }
 

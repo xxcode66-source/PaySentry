@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,12 +39,13 @@ import com.paysentry.app.ui.components.GradientButton
 import com.paysentry.app.ui.components.InfoRow
 import com.paysentry.app.ui.components.PayInput
 import com.paysentry.app.ui.components.ScreenHeader
-import com.paysentry.app.ui.theme.Cyan
-import com.paysentry.app.ui.theme.Green
+import com.paysentry.app.ui.theme.Caramel
+import com.paysentry.app.ui.theme.CaramelDark
+import com.paysentry.app.ui.theme.Entrance
 import com.paysentry.app.ui.theme.Red
-import com.paysentry.app.ui.theme.Violet
-import com.paysentry.app.ui.theme.TextMuted
 import com.paysentry.app.ui.theme.TextPrimary
+import com.paysentry.app.ui.theme.TextSecondary
+import com.paysentry.app.ui.theme.WarmWhite
 import java.math.BigInteger
 
 @Composable
@@ -67,7 +67,7 @@ fun SessionsScreen(vm: PaySentryViewModel) {
     LazyColumn(
         Modifier
             .fillMaxSize()
-            .background(Color(0xFF05070D))
+            .background(WarmWhite)
             .padding(20.dp)
     ) {
         item {
@@ -79,53 +79,55 @@ fun SessionsScreen(vm: PaySentryViewModel) {
 
         if (wallet != null) {
             item {
-                GlassCard(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(16.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                Modifier
-                                    .size(8.dp)
-                                    .background(Violet, RoundedCornerShape(2.dp))
-                            )
-                            Spacer(Modifier.size(8.dp))
+                Entrance(delayMs = 0) {
+                    GlassCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(16.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    Modifier
+                                        .size(8.dp)
+                                        .background(CaramelDark, RoundedCornerShape(2.dp))
+                                )
+                                Spacer(Modifier.size(8.dp))
+                                Text(
+                                    "NEW SESSION",
+                                    fontSize = 11.sp,
+                                    letterSpacing = 2.sp,
+                                    color = CaramelDark,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                            Spacer(Modifier.height(14.dp))
                             Text(
-                                "NEW SESSION",
-                                fontSize = 11.sp,
-                                letterSpacing = 2.sp,
-                                color = Violet,
-                                fontWeight = FontWeight.Bold,
+                                "Grant an agent wallet permission to spend your tUSD8 inside hard limits: per-transaction cap, lifetime cap, expiry, instant revocation.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = TextSecondary,
+                            )
+                            Spacer(Modifier.height(14.dp))
+                            PayInput(agent, { agent = it }, "Agent address", "0x…", monospace = true)
+                            Spacer(Modifier.height(10.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                PayInput(maxPerTx, { maxPerTx = it }, "Max / tx", "5", modifier = Modifier.weight(1f))
+                                PayInput(capTotal, { capTotal = it }, "Lifetime cap", "50", modifier = Modifier.weight(1f))
+                            }
+                            Spacer(Modifier.height(10.dp))
+                            PayInput(days, { days = it }, "Expires after (days)", "7")
+                            Spacer(Modifier.height(14.dp))
+                            GradientButton(
+                                "Create session",
+                                onClick = {
+                                    val maxW = toWei(maxPerTx)
+                                    val capW = toWei(capTotal)
+                                    if (maxW != null && capW != null && agent.isNotBlank()) {
+                                        confirmCreate = true
+                                    }
+                                },
+                                enabled = agent.isNotBlank() && toWei(maxPerTx) != null && toWei(capTotal) != null,
                             )
                         }
-                        Spacer(Modifier.height(14.dp))
-                        Text(
-                            "Grant an agent wallet permission to spend your tUSD8 inside hard limits: per-transaction cap, lifetime cap, expiry, instant revocation.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = TextMuted,
-                        )
-                        Spacer(Modifier.height(14.dp))
-                        PayInput(agent, { agent = it }, "Agent address", "0x…", monospace = true)
-                        Spacer(Modifier.height(10.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            PayInput(maxPerTx, { maxPerTx = it }, "Max / tx", "5", modifier = Modifier.weight(1f))
-                            PayInput(capTotal, { capTotal = it }, "Lifetime cap", "50", modifier = Modifier.weight(1f))
-                        }
-                        Spacer(Modifier.height(10.dp))
-                        PayInput(days, { days = it }, "Expires after (days)", "7")
-                        Spacer(Modifier.height(14.dp))
-                        GradientButton(
-                            "Create session",
-                            onClick = {
-                                val maxW = toWei(maxPerTx)
-                                val capW = toWei(capTotal)
-                                if (maxW != null && capW != null && agent.isNotBlank()) {
-                                    confirmCreate = true
-                                }
-                            },
-                            enabled = agent.isNotBlank() && toWei(maxPerTx) != null && toWei(capTotal) != null,
-                        )
                     }
+                    Spacer(Modifier.height(20.dp))
                 }
-                Spacer(Modifier.height(20.dp))
             }
         }
 
@@ -138,9 +140,9 @@ fun SessionsScreen(vm: PaySentryViewModel) {
             item {
                 GlassCard(Modifier.fillMaxWidth()) {
                     Text(
-                        if (wallet == null) "Unlock your wallet to see sessions." else "No sessions yet — create one above.",
+                        if (wallet == null) "Connect your wallet to see sessions." else "No sessions yet — create one above.",
                         modifier = Modifier.padding(18.dp),
-                        color = TextMuted,
+                        color = TextSecondary,
                     )
                 }
             }
@@ -177,7 +179,7 @@ fun SessionsScreen(vm: PaySentryViewModel) {
                         vm.createSession(agent, maxW, capW, days.toLongOrNull() ?: 7)
                     }
                     confirmCreate = false
-                }) { Text("Confirm") }
+                }) { Text("Confirm", color = CaramelDark) }
             },
             dismissButton = { TextButton(onClick = { confirmCreate = false }) { Text("Cancel") } },
         )
@@ -190,7 +192,7 @@ fun SessionsScreen(vm: PaySentryViewModel) {
             title = { Text("Revoke session #$id?") },
             text = { Text("The agent's remaining budget will be locked immediately. This cannot be undone.") },
             confirmButton = {
-                TextButton(onClick = { vm.revokeSession(id); revokeId = null }) { Text("Revoke") }
+                TextButton(onClick = { vm.revokeSession(id); revokeId = null }) { Text("Revoke", color = Red) }
             },
             dismissButton = { TextButton(onClick = { revokeId = null }) { Text("Cancel") } },
         )
@@ -211,11 +213,11 @@ private fun SessionCard(s: AgentSession, onRevoke: () -> Unit) {
                     fontSize = 12.sp,
                     letterSpacing = 1.5.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Cyan,
+                    color = CaramelDark,
                 )
                 Text(
                     if (!s.active) "REVOKED" else "ACTIVE",
-                    color = if (s.active) Green else Red,
+                    color = if (s.active) Color(0xFF0E7A4D) else Red,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp,
@@ -233,7 +235,7 @@ private fun SessionCard(s: AgentSession, onRevoke: () -> Unit) {
                 Modifier
                     .fillMaxWidth()
                     .height(8.dp)
-                    .background(Color(0xFF1A2138), RoundedCornerShape(4.dp))
+                    .background(Color(0xFFE5D9C3), RoundedCornerShape(4.dp))
             ) {
                 Box(
                     Modifier
@@ -241,18 +243,18 @@ private fun SessionCard(s: AgentSession, onRevoke: () -> Unit) {
                         .height(8.dp)
                         .background(
                             if (pct > 80) Brush.horizontalGradient(listOf(Red, Red))
-                            else Brush.horizontalGradient(listOf(Cyan, Violet)),
+                            else Brush.horizontalGradient(listOf(Caramel, CaramelDark)),
                             RoundedCornerShape(4.dp),
                         )
                 )
             }
             Spacer(Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-                Text("${pct}% of cap used", color = TextMuted, fontSize = 11.sp)
+                Text("${pct}% of cap used", color = TextSecondary, fontSize = 11.sp)
                 Text(
                     if (s.active) "expires " + java.text.SimpleDateFormat("MMM d", java.util.Locale.US).format(java.util.Date(s.expiresAt * 1000))
                     else "revoked",
-                    color = TextMuted,
+                    color = TextSecondary,
                     fontSize = 11.sp,
                 )
             }

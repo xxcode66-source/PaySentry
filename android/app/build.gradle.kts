@@ -54,6 +54,18 @@ dependencies {
     // Blockchain
     implementation("org.web3j:core:4.10.3")
 
+    // Reown AppKit — WalletConnect v2 (BOM 1.6.14, published 2026-06-17).
+    // Check for a newer BOM at https://central.sonatype.com/artifact/com.reown/android-bom
+    implementation(platform("com.reown:android-bom:1.6.14"))
+    implementation("com.reown:android-core")
+    implementation("com.reown:appkit")
+
+    // Encrypted storage for the in-app wallet seed (Android Keystore).
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
+
+    // QR code for the WalletConnect pairing URI.
+    implementation("com.google.zxing:core:3.5.3")
+
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

@@ -34,11 +34,14 @@ import com.paysentry.app.ui.components.GlassCard
 import com.paysentry.app.ui.components.GradientButton
 import com.paysentry.app.ui.components.PayInput
 import com.paysentry.app.ui.components.ScreenHeader
-import com.paysentry.app.ui.theme.Cyan
+import com.paysentry.app.ui.theme.Caramel
+import com.paysentry.app.ui.theme.CaramelDark
+import com.paysentry.app.ui.theme.Entrance
 import com.paysentry.app.ui.theme.Green
-import com.paysentry.app.ui.theme.TextMuted
+import com.paysentry.app.ui.theme.Red
 import com.paysentry.app.ui.theme.TextPrimary
-import com.paysentry.app.ui.theme.Violet
+import com.paysentry.app.ui.theme.TextSecondary
+import com.paysentry.app.ui.theme.WarmWhite
 
 @Composable
 fun RegistryScreen(vm: PaySentryViewModel) {
@@ -53,7 +56,7 @@ fun RegistryScreen(vm: PaySentryViewModel) {
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .background(Color(0xFF05070D))
+            .background(WarmWhite)
             .padding(20.dp)
     ) {
         ScreenHeader(
@@ -64,9 +67,9 @@ fun RegistryScreen(vm: PaySentryViewModel) {
         if (wallet == null) {
             GlassCard(Modifier.fillMaxWidth()) {
                 Text(
-                    "Unlock your wallet first (go to Home → enter your testnet key).",
+                    "Connect your wallet first — pick Connect Wallet or Create New Wallet on the start screen.",
                     modifier = Modifier.padding(18.dp),
-                    color = TextMuted,
+                    color = TextSecondary,
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -74,64 +77,68 @@ fun RegistryScreen(vm: PaySentryViewModel) {
         }
 
         // --- identity card
-        GlassCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        Modifier
-                            .size(8.dp)
-                            .background(Cyan, RoundedCornerShape(2.dp))
+        Entrance(delayMs = 0) {
+            GlassCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            Modifier
+                                .size(8.dp)
+                                .background(CaramelDark, RoundedCornerShape(2.dp))
+                        )
+                        Spacer(Modifier.size(8.dp))
+                        Text("YOUR IDENTITY", fontSize = 11.sp, letterSpacing = 2.sp, color = CaramelDark, fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(Modifier.height(14.dp))
+                    Text(
+                        "Claim a display name for your own address. Other payers will see this name when they verify you.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = TextSecondary,
                     )
-                    Spacer(Modifier.size(8.dp))
-                    Text("YOUR IDENTITY", fontSize = 11.sp, letterSpacing = 2.sp, color = Cyan, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(14.dp))
+                    PayInput(myName, { myName = it }, "Display name", "Your Name here")
+                    Spacer(Modifier.height(14.dp))
+                    GradientButton(
+                        "Register identity",
+                        onClick = { pendingAction = "register" },
+                        enabled = myName.isNotBlank(),
+                    )
                 }
-                Spacer(Modifier.height(14.dp))
-                Text(
-                    "Claim a display name for your own address. Other payers will see this name when they verify you.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted,
-                )
-                Spacer(Modifier.height(14.dp))
-                PayInput(myName, { myName = it }, "Display name", "Your Name here")
-                Spacer(Modifier.height(14.dp))
-                GradientButton(
-                    "Register identity",
-                    onClick = { pendingAction = "register" },
-                    enabled = myName.isNotBlank(),
-                )
             }
         }
 
         Spacer(Modifier.height(18.dp))
 
         // --- verifier card
-        GlassCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        Modifier
-                            .size(8.dp)
-                            .background(Violet, RoundedCornerShape(2.dp))
+        Entrance(delayMs = 60) {
+            GlassCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            Modifier
+                                .size(8.dp)
+                                .background(Caramel, RoundedCornerShape(2.dp))
+                        )
+                        Spacer(Modifier.size(8.dp))
+                        Text("VERIFIER", fontSize = 11.sp, letterSpacing = 2.sp, color = CaramelDark, fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(Modifier.height(14.dp))
+                    Text(
+                        "Endorse an address → name pair. Attested identities carry higher trust than self-claimed ones.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = TextSecondary,
                     )
-                    Spacer(Modifier.size(8.dp))
-                    Text("VERIFIER", fontSize = 11.sp, letterSpacing = 2.sp, color = Violet, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(14.dp))
+                    PayInput(attestAddr, { attestAddr = it }, "Payee address", "0x…", monospace = true)
+                    Spacer(Modifier.height(12.dp))
+                    PayInput(attestName, { attestName = it }, "Verified name", "e.g. BS Mart")
+                    Spacer(Modifier.height(14.dp))
+                    GradientButton(
+                        "Attest identity",
+                        onClick = { pendingAction = "attest" },
+                        enabled = attestAddr.isNotBlank() && attestName.isNotBlank(),
+                    )
                 }
-                Spacer(Modifier.height(14.dp))
-                Text(
-                    "Endorse an address → name pair. Attested identities carry higher trust than self-claimed ones.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted,
-                )
-                Spacer(Modifier.height(14.dp))
-                PayInput(attestAddr, { attestAddr = it }, "Payee address", "0x…", monospace = true)
-                Spacer(Modifier.height(12.dp))
-                PayInput(attestName, { attestName = it }, "Verified name", "e.g. BS Mart")
-                Spacer(Modifier.height(14.dp))
-                GradientButton(
-                    "Attest identity",
-                    onClick = { pendingAction = "attest" },
-                    enabled = attestAddr.isNotBlank() && attestName.isNotBlank(),
-                )
             }
         }
 
@@ -142,14 +149,14 @@ fun RegistryScreen(vm: PaySentryViewModel) {
                     .fillMaxWidth()
                     .background(
                         if (toast?.startsWith("✓") == true || toast?.contains("registered") == true || toast?.contains("Attestation") == true)
-                            Green.copy(alpha = 0.12f) else RedCopy,
+                            Green.copy(alpha = 0.12f) else Red.copy(alpha = 0.12f),
                         RoundedCornerShape(16.dp),
                     )
             ) {
                 Text(
                     toast ?: "",
                     Modifier.padding(14.dp),
-                    color = if (toast?.startsWith("✓") == true) Green else Color(0xFFF87171),
+                    color = if (toast?.startsWith("✓") == true) Color(0xFF0E7A4D) else Red,
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -157,14 +164,26 @@ fun RegistryScreen(vm: PaySentryViewModel) {
         Spacer(Modifier.height(24.dp))
     }
 
-    // ---- confirmation dialog ----
+    // ---- confirmation dialogs ----
+    // Both show the privacy warning: a registered name is public and
+    // permanent on-chain — never a real name, phone, email, or ID number.
     when (pendingAction) {
         "register" -> AlertDialog(
             onDismissRequest = { pendingAction = null },
             title = { Text("Register identity?") },
-            text = { Text("This will claim \"$myName\" on-chain for your address. This is a permanent, public record — paid for with your tQDAY gas.") },
+            text = {
+                Column {
+                    Text("This will claim \"$myName\" on-chain for your address. This is a permanent, public record — paid for with your tQDAY gas.")
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        "This name is public and permanent on the blockchain. Don't use your real name, phone number, email, or ID number.",
+                        color = TextSecondary,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            },
             confirmButton = {
-                TextButton(onClick = { vm.registerPayee(myName); pendingAction = null }) { Text("Confirm") }
+                TextButton(onClick = { vm.registerPayee(myName); pendingAction = null }) { Text("Confirm", color = CaramelDark) }
             },
             dismissButton = {
                 TextButton(onClick = { pendingAction = null }) { Text("Cancel") }
@@ -175,7 +194,7 @@ fun RegistryScreen(vm: PaySentryViewModel) {
             title = { Text("Attest identity?") },
             text = { Text("Endorse $attestAddr as \"$attestName\"? This raises their identity level to ATTESTED and is a public, permanent record.") },
             confirmButton = {
-                TextButton(onClick = { vm.attest(attestAddr, attestName); pendingAction = null }) { Text("Confirm") }
+                TextButton(onClick = { vm.attest(attestAddr, attestName); pendingAction = null }) { Text("Confirm", color = CaramelDark) }
             },
             dismissButton = {
                 TextButton(onClick = { pendingAction = null }) { Text("Cancel") }
@@ -184,5 +203,3 @@ fun RegistryScreen(vm: PaySentryViewModel) {
         else -> {}
     }
 }
-
-private val RedCopy = Color(0x1AF87171)

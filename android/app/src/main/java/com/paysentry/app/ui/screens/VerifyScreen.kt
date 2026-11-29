@@ -6,7 +6,6 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,19 +40,18 @@ import com.paysentry.app.ui.components.GradientButton
 import com.paysentry.app.ui.components.InfoRow
 import com.paysentry.app.ui.components.PayInput
 import com.paysentry.app.ui.components.ScreenHeader
-import com.paysentry.app.ui.theme.Amber
-import com.paysentry.app.ui.theme.Cyan
-import com.paysentry.app.ui.theme.Green
+import com.paysentry.app.ui.theme.CaramelDark
+import com.paysentry.app.ui.theme.Entrance
 import com.paysentry.app.ui.theme.Red
-import com.paysentry.app.ui.theme.TextMuted
 import com.paysentry.app.ui.theme.TextPrimary
+import com.paysentry.app.ui.theme.TextSecondary
+import com.paysentry.app.ui.theme.WarmWhite
 
 @Composable
 fun VerifyScreen(vm: PaySentryViewModel) {
     var payee by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
     val verdict by vm.verdict.collectAsState()
-    val identity by vm.identity.collectAsState()
     val checking by vm.checking.collectAsState()
     val toast by vm.toast.collectAsState()
 
@@ -69,7 +67,7 @@ fun VerifyScreen(vm: PaySentryViewModel) {
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .background(Color(0xFF05070D))
+            .background(WarmWhite)
             .padding(20.dp)
     ) {
         ScreenHeader(
@@ -77,18 +75,20 @@ fun VerifyScreen(vm: PaySentryViewModel) {
             "Bank-grade Confirmation of Payee — computed on-chain."
         )
 
-        GlassCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp)) {
-                PayInput(payee, { payee = it }, "Payee address", "0x…", monospace = true)
-                Spacer(Modifier.height(12.dp))
-                PayInput(name, { name = it }, "Name you intend to pay", "Your Name here")
-                Spacer(Modifier.height(16.dp))
-                GradientButton(
-                    "Run CoP check",
-                    onClick = { vm.checkPayee(payee, name) },
-                    enabled = payee.isNotBlank() && name.isNotBlank(),
-                    loading = checking,
-                )
+        Entrance(delayMs = 0) {
+            GlassCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp)) {
+                    PayInput(payee, { payee = it }, "Payee address", "0x…", monospace = true)
+                    Spacer(Modifier.height(12.dp))
+                    PayInput(name, { name = it }, "Name you intend to pay", "Your Name here")
+                    Spacer(Modifier.height(16.dp))
+                    GradientButton(
+                        "Run CoP check",
+                        onClick = { vm.checkPayee(payee, name) },
+                        enabled = payee.isNotBlank() && name.isNotBlank(),
+                        loading = checking,
+                    )
+                }
             }
         }
 
@@ -97,56 +97,54 @@ fun VerifyScreen(vm: PaySentryViewModel) {
             Spacer(Modifier.height(18.dp))
             val v = verdict!!
             val (accent, headline) = when (v.result) {
-                MatchResult.FULL_MATCH -> Green to "Identity confirmed"
-                MatchResult.CLOSE_MATCH -> Amber to "Possible typo detected"
+                MatchResult.FULL_MATCH -> Color(0xFF0E7A4D) to "Identity confirmed"
+                MatchResult.CLOSE_MATCH -> Color(0xFF8A5A00) to "Possible typo detected"
                 MatchResult.NO_MATCH -> Red to "Name does not match"
-                MatchResult.NOT_FOUND -> TextMuted to "Unknown payee"
+                MatchResult.NOT_FOUND -> TextSecondary to "Unknown payee"
             }
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .background(
-                        Brush.linearGradient(listOf(accent.copy(alpha = 0.14f), Color.Transparent)),
-                        RoundedCornerShape(22.dp),
-                    )
-                    .background(Color(0xFF0A0E1A), RoundedCornerShape(22.dp))
-            ) {
-                Column(Modifier.padding(20.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            Modifier
-                                .size(14.dp)
-                                .background(accent, RoundedCornerShape(4.dp))
+            Entrance(delayMs = 0) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .background(
+                            Brush.linearGradient(listOf(accent.copy(alpha = 0.14f), Color.Transparent)),
+                            RoundedCornerShape(22.dp),
                         )
-                        Spacer(Modifier.size(10.dp))
+                        .background(Color.White, RoundedCornerShape(22.dp))
+                ) {
+                    Column(Modifier.padding(20.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                Modifier
+                                    .size(14.dp)
+                                    .background(accent.copy(alpha = pulse), RoundedCornerShape(4.dp))
+                            )
+                            Spacer(Modifier.size(10.dp))
+                            Text(
+                                v.result.label,
+                                color = accent,
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 2.sp,
+                                fontSize = 15.sp,
+                            )
+                        }
+                        Spacer(Modifier.height(10.dp))
+                        Text(headline, style = MaterialTheme.typography.titleLarge, color = TextPrimary)
+                        Spacer(Modifier.height(4.dp))
                         Text(
-                            v.result.label,
-                            color = accent,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 2.sp,
-                            fontSize = 15.sp,
+                            when (v.result) {
+                                MatchResult.FULL_MATCH -> "The on-chain identity matches the name. Safe to pay."
+                                MatchResult.CLOSE_MATCH -> "A near-identical registered name exists. Double-check the spelling."
+                                MatchResult.NO_MATCH -> "This address is known under a different name. Do not pay without verifying."
+                                MatchResult.NOT_FOUND -> "Nobody has registered this address. Proceeding is high risk."
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = TextSecondary,
                         )
-                    }
-                    Spacer(Modifier.height(10.dp))
-                    Text(headline, style = MaterialTheme.typography.titleLarge, color = TextPrimary)
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        when (v.result) {
-                            MatchResult.FULL_MATCH -> "The on-chain identity matches the name. Safe to pay."
-                            MatchResult.CLOSE_MATCH -> "A near-identical registered name exists. Double-check the spelling."
-                            MatchResult.NO_MATCH -> "This address is known under a different name. Do not pay without verifying."
-                            MatchResult.NOT_FOUND -> "Nobody has registered this address. Proceeding is high risk."
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextMuted,
-                    )
-                    if (v.matchedAs.isNotBlank()) {
-                        Spacer(Modifier.height(12.dp))
-                        InfoRow("Matched as", v.matchedAs, Cyan)
-                    }
-                    identity?.let { id ->
-                        InfoRow("Identity level", id.levelLabel)
-                        InfoRow("Verifier attestations", id.attestationCount.toString())
+                        if (v.matchedAs.isNotBlank()) {
+                            Spacer(Modifier.height(12.dp))
+                            InfoRow("Matched as", v.matchedAs, CaramelDark)
+                        }
                     }
                 }
             }

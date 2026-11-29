@@ -9,6 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,18 +30,23 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.paysentry.app.data.MatchResult
 import com.paysentry.app.ui.theme.Amber
-import com.paysentry.app.ui.theme.Cyan
+import com.paysentry.app.ui.theme.Caramel
+import com.paysentry.app.ui.theme.CaramelDark
+import com.paysentry.app.ui.theme.CaramelMid
+import com.paysentry.app.ui.theme.CardBorder
+import com.paysentry.app.ui.theme.Cream
 import com.paysentry.app.ui.theme.GlassBorder
 import com.paysentry.app.ui.theme.GlassFill
 import com.paysentry.app.ui.theme.Green
@@ -48,10 +54,15 @@ import com.paysentry.app.ui.theme.Ink
 import com.paysentry.app.ui.theme.Red
 import com.paysentry.app.ui.theme.TextMuted
 import com.paysentry.app.ui.theme.TextPrimary
-import com.paysentry.app.ui.theme.Violet
+import com.paysentry.app.ui.theme.TextSecondary
+import com.paysentry.app.ui.theme.rememberPressScale
 
 // ---------------------------------------------------------------------------
-// Screen header — title + subtitle with a subtle accent bar
+// Shared components — light warm theme (see ui/theme/Color.kt).
+// ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Screen header — title + subtitle with a subtle caramel accent bar
 // ---------------------------------------------------------------------------
 
 @Composable
@@ -62,14 +73,14 @@ fun ScreenHeader(title: String, subtitle: String, modifier: Modifier = Modifier)
                 .padding(top = 4.dp, end = 12.dp)
                 .size(width = 4.dp, height = 42.dp)
                 .background(
-                    Brush.verticalGradient(listOf(Cyan, Violet)),
+                    Brush.verticalGradient(listOf(Caramel, CaramelDark)),
                     RoundedCornerShape(2.dp),
                 )
         )
         Column {
             Text(title, style = MaterialTheme.typography.headlineMedium, color = TextPrimary)
             Spacer(Modifier.height(3.dp))
-            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = TextMuted)
+            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
         }
     }
 }
@@ -92,7 +103,8 @@ fun WalletTopBar(address: String, onRefresh: () -> Unit, onLogout: () -> Unit, m
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
         color = GlassFill,
-        border = androidx.compose.foundation.BorderStroke(1.dp, GlassBorder),
+        border = androidx.compose.foundation.BorderStroke(1.dp, CardBorder),
+        shadowElevation = 2.dp,
     ) {
         Row(
             Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
@@ -115,7 +127,7 @@ fun WalletTopBar(address: String, onRefresh: () -> Unit, onLogout: () -> Unit, m
                 color = Color.Transparent,
             ) {
                 Column(Modifier.weight(1f).padding(vertical = 2.dp)) {
-                    Text("CONNECTED · TAP TO COPY", fontSize = 9.sp, letterSpacing = 2.sp, color = TextMuted, fontWeight = FontWeight.Bold)
+                    Text("CONNECTED · TAP TO COPY", fontSize = 9.sp, letterSpacing = 2.sp, color = TextSecondary, fontWeight = FontWeight.Bold)
                     Text(
                         address.take(6) + "…" + address.takeLast(4),
                         fontFamily = FontFamily.Monospace,
@@ -129,12 +141,12 @@ fun WalletTopBar(address: String, onRefresh: () -> Unit, onLogout: () -> Unit, m
             Surface(
                 onClick = onRefresh,
                 shape = CircleShape,
-                color = Cyan.copy(alpha = 0.15f),
+                color = Caramel.copy(alpha = 0.25f),
             ) {
                 Text(
                     "Refresh",
                     Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                    color = Cyan,
+                    color = CaramelDark,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 12.sp,
                 )
@@ -143,7 +155,7 @@ fun WalletTopBar(address: String, onRefresh: () -> Unit, onLogout: () -> Unit, m
             Surface(
                 onClick = onLogout,
                 shape = CircleShape,
-                color = Red.copy(alpha = 0.15f),
+                color = Red.copy(alpha = 0.12f),
             ) {
                 Text(
                     "Lock",
@@ -158,7 +170,7 @@ fun WalletTopBar(address: String, onRefresh: () -> Unit, onLogout: () -> Unit, m
 }
 
 // ---------------------------------------------------------------------------
-// Dark input field
+// Light input field
 // ---------------------------------------------------------------------------
 
 @Composable
@@ -173,18 +185,18 @@ fun PayInput(
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        label = { Text(label, color = TextMuted) },
-        placeholder = { Text(placeholder, color = TextMuted.copy(alpha = 0.5f)) },
+        label = { Text(label, color = TextSecondary) },
+        placeholder = { Text(placeholder, color = TextSecondary.copy(alpha = 0.6f)) },
         singleLine = true,
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = Cyan,
+            focusedBorderColor = CaramelDark,
             unfocusedBorderColor = GlassBorder,
-            focusedContainerColor = Color(0xFF0A0E1A),
-            unfocusedContainerColor = Color(0xFF0A0E1A),
-            cursorColor = Cyan,
-            focusedLabelColor = Cyan,
+            focusedContainerColor = Color.White,
+            unfocusedContainerColor = Color.White,
+            cursorColor = CaramelDark,
+            focusedLabelColor = CaramelDark,
         ),
         textStyle = androidx.compose.ui.text.TextStyle(
             color = TextPrimary,
@@ -199,10 +211,10 @@ fun PayInput(
 // ---------------------------------------------------------------------------
 
 private fun verdictColors(r: MatchResult): Pair<Color, Color> = when (r) {
-    MatchResult.FULL_MATCH -> Color(0x1A34D399) to Green
-    MatchResult.CLOSE_MATCH -> Color(0x1AFBBF24) to Amber
-    MatchResult.NO_MATCH -> Color(0x1AF87171) to Red
-    MatchResult.NOT_FOUND -> Color(0x0A64748B) to TextMuted
+    MatchResult.FULL_MATCH -> Color(0x1A34D399) to Color(0xFF0E7A4D)
+    MatchResult.CLOSE_MATCH -> Color(0x1AFBBF24) to Color(0xFF8A5A00)
+    MatchResult.NO_MATCH -> Color(0x1AF87171) to Color(0xFFB3261E)
+    MatchResult.NOT_FOUND -> Color(0x0A2B1A0C) to TextSecondary
 }
 
 @Composable
@@ -224,7 +236,7 @@ fun VerdictPill(result: MatchResult?, modifier: Modifier = Modifier, loading: Bo
                     CircularProgressIndicator(
                         modifier = Modifier.size(14.dp),
                         strokeWidth = 2.dp,
-                        color = Cyan,
+                        color = CaramelDark,
                     )
                     Spacer(Modifier.size(8.dp))
                 }
@@ -241,7 +253,7 @@ fun VerdictPill(result: MatchResult?, modifier: Modifier = Modifier, loading: Bo
 }
 
 // ---------------------------------------------------------------------------
-// Glass card
+// Warm-white card (name kept from the old glass card for compatibility)
 // ---------------------------------------------------------------------------
 
 @Composable
@@ -250,14 +262,15 @@ fun GlassCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
         modifier = modifier,
         shape = RoundedCornerShape(20.dp),
         color = GlassFill,
-        border = androidx.compose.foundation.BorderStroke(1.dp, GlassBorder),
+        border = androidx.compose.foundation.BorderStroke(1.dp, CardBorder),
+        shadowElevation = 2.dp,
     ) {
         content()
     }
 }
 
 // ---------------------------------------------------------------------------
-// Premium gradient button with animated sheen
+// Caramel gradient button with animated sheen + press scale
 // ---------------------------------------------------------------------------
 
 @Composable
@@ -275,18 +288,27 @@ fun GradientButton(
         animationSpec = infiniteRepeatable(tween(1600), RepeatMode.Reverse),
         label = "glow",
     )
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressScale = rememberPressScale(interactionSource)
     Surface(
         onClick = onClick,
         enabled = enabled && !loading,
-        modifier = modifier.fillMaxWidth().height(54.dp),
+        interactionSource = interactionSource,
+        modifier = modifier
+            .fillMaxWidth()
+            .height(54.dp)
+            .graphicsLayer {
+                scaleX = pressScale
+                scaleY = pressScale
+            },
         shape = RoundedCornerShape(16.dp),
         color = Color.Transparent,
     ) {
         Box(
             Modifier
                 .background(
-                    if (enabled) Brush.horizontalGradient(listOf(Color(0xFF22D3EE), Color(0xFF7C6CF0), Violet))
-                    else Brush.horizontalGradient(listOf(Color(0xFF1A2138), Color(0xFF1A2138)))
+                    if (enabled) Brush.horizontalGradient(listOf(Caramel, CaramelMid, CaramelDark))
+                    else Brush.horizontalGradient(listOf(Cream, Cream))
                 )
         ) {
             // animated sheen
@@ -334,7 +356,7 @@ fun InfoRow(label: String, value: String, valueColor: Color = TextPrimary) {
         Modifier.fillMaxWidth().padding(vertical = 5.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(label, style = MaterialTheme.typography.labelSmall, color = TextMuted)
+        Text(label, style = MaterialTheme.typography.labelSmall, color = TextSecondary)
         Text(
             value,
             style = MaterialTheme.typography.bodyMedium,
