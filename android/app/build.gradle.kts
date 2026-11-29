@@ -1,6 +1,9 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+    // NO org.jetbrains.kotlin.android here: AGP 9.0+ ships built-in
+    // Kotlin and already registers the 'kotlin' extension — applying
+    // it again fails with "Cannot add extension with name 'kotlin'".
+    // Only the Compose compiler plugin stays.
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
@@ -30,11 +33,16 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
     buildFeatures {
         compose = true
+    }
+}
+
+// Built-in Kotlin (AGP 9.0+): android.kotlinOptions{} is gone —
+// compiler options live in the top-level kotlin{} block instead.
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
