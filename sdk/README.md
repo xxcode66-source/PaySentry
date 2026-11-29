@@ -53,7 +53,8 @@ The SDK defaults to the contracts already **live on QDay Aevum Testnet**:
 ## API
 
 - **`checkPayee(payee, name, config?)`** → `{ result, matchedAs, level }` — read-only CoP verdict.
-- **`isPayeeConfirmed(payee, name, config?)`** → boolean (FULL or CLOSE match).
+- **`isPayeeConfirmed(payee, name, config?)`** → boolean (FULL match only — a CLOSE match / typo-level near-miss does **not** count as confirmed).
+- **`isPayeeCloseMatch(payee, name, config?)`** → boolean (CLOSE match — use it for a "did you mean…?" warning, not as a confirmation).
 - **`guardPay({ payee, expectedName, amount, signer, mode?, onAllowanceNeeded? }, config?)`**
   → `{ verdict, verdictLabel, paid, txHash?, message }` — pre-checks then pays.
 - **`approveAllowance(signer, spender, amountWei, token, config?)`** → tx hash.

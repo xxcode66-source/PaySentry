@@ -208,14 +208,34 @@ export async function checkPayee(
   return { result, matchedAs, level };
 }
 
-/** Convenience: does this payee/name pair pass the CoP check? */
+/**
+ * Convenience: does this payee/name pair pass the CoP check?
+ *
+ * Only a FULL MATCH counts as confirmed. A CLOSE MATCH is a typo-level
+ * near-miss (e.g. "Budi Santosa" vs registered "Budi Santoso") — it must
+ * NOT be treated as a verified identity; see `isPayeeCloseMatch`.
+ */
 export async function isPayeeConfirmed(
   payee: Address,
   expectedName: string,
   config: PaySentryConfig = {}
 ): Promise<boolean> {
   const v = await checkPayee(payee, expectedName, config);
-  return v.result === MatchResult.FullMatch || v.result === MatchResult.CloseMatch;
+  return v.result === MatchResult.FullMatch;
+}
+
+/**
+ * Convenience: is the verdict a CLOSE MATCH — the name is close to a
+ * registered name but not exact? Use this to surface a "did you mean…?"
+ * warning; it is not a confirmation.
+ */
+export async function isPayeeCloseMatch(
+  payee: Address,
+  expectedName: string,
+  config: PaySentryConfig = {}
+): Promise<boolean> {
+  const v = await checkPayee(payee, expectedName, config);
+  return v.result === MatchResult.CloseMatch;
 }
 
 // ---------------------------------------------------------------------------
@@ -315,9 +335,37 @@ export async function guardPay(
 // Agent session (bounded autonomous spend)
 // ---------------------------------------------------------------------------
 
-const SESSION_CREATED_TOPIC =
-  "0x" +
-  "c1d4f4bb12d144171d7c8e5fbe62e01e43d1a7c32b8b25b4c0bf9b2b8b0c8b8a";
+/**
+ * Topic0 of `SessionCreated(uint256,address,address,address,uint256,uint256,uint64)`.
+ * Verified with `cast keccak` against the event in PaymentGuard.sol:
+ * `0x49bdf389828e0b9e2c3d973c7e6523a0d25b6b13bd8a09031e5280e7ed61b951`.
+ * (The previous value, 0xc1d4f4bb…, was wrong — see audit L-3.)
+ */
+export const SESSION_CREATED_TOPIC =
+  "0x49bdf389828e0b9e2c3d973c7e6523a0d25b6b13bd8a09031e5280e7ed61b951";
+
+/**
+ * Parse the session id out of a `createSession` transaction receipt.
+ *
+ * Filters receipt logs by the `SessionCreated` topic0 and reads the session
+ * id from its first indexed arg (`topics[1]`). A receipt can contain other
+ * 4-topic logs (e.g. ERC-20 Transfer/Approval from the allowance step), so
+ * taking the first 4-topic log would return a wrong id. Throws if no
+ * `SessionCreated` log is present instead of silently returning a bad id.
+ */
+export function parseSessionIdFromReceipt(receipt: {
+  logs: ReadonlyArray<{ topics?: ReadonlyArray<string> }>;
+}): bigint {
+  const created = receipt.logs.find(
+    (l) => l.topics?.length === 4 && l.topics[0] === SESSION_CREATED_TOPIC
+  );
+  if (!created || created.topics?.[1] == null) {
+    throw new Error(
+      "createAgentSession: no SessionCreated event found in transaction receipt"
+    );
+  }
+  return BigInt(created.topics[1]);
+}
 
 /**
  * Create a bounded session so an agent can spend the owner's tokens inside hard
@@ -365,16 +413,7 @@ export async function createAgentSession(
   });
   const receipt = await client.waitForTransactionReceipt({ hash: txHash });
 
-  // Parse sessionId from the SessionCreated event (indexed arg #1).
-  let sessionId = 0n;
-  for (const l of receipt.logs as { topics?: string[] }[]) {
-    if (l.topics?.length === 4) {
-      sessionId = BigInt(l.topics[1] ?? "0x0");
-      break;
-    }
-  }
-  void SESSION_CREATED_TOPIC;
-  return { sessionId, txHash };
+  return { sessionId: parseSessionIdFromReceipt(receipt), txHash };
 }
 
 // Re-exported for convenience so consumers can build their own viem signer.
