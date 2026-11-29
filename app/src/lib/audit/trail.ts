@@ -19,7 +19,7 @@ export interface AuditRow {
   verdict?: string;
   amount?: string;
   /** Lowercase addresses involved in this event (payer, payee, owner,
-      agent, verifier…). Used by the Audit "Aktivitas saya" filter. */
+      agent, verifier…). Used by the Audit "My activity" filter. */
   actors?: string[];
 }
 

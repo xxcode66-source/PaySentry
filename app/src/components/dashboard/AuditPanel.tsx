@@ -43,8 +43,8 @@ export function AuditPanel() {
     return () => clearInterval(t);
   }, []);
 
-  // Default to "Aktivitas saya" the first time a wallet is connected —
-  // the user can still switch to "Semua jaringan" afterwards.
+  // Default to "My activity" the first time a wallet is connected —
+  // the user can still switch to "All network" afterwards.
   const autoScoped = useRef(false);
   useEffect(() => {
     if (address && !autoScoped.current) {
@@ -235,7 +235,7 @@ export function AuditPanel() {
             <button
               onClick={() => setScope("mine")}
               disabled={!address}
-              title={address ? "Hanya event yang melibatkan wallet kamu" : "Connect wallet untuk melihat aktivitasmu"}
+              title={address ? "Only events involving your wallet" : "Connect your wallet to see your activity"}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition ${
                 scope === "mine"
                   ? "bg-neon-caramel/15 text-neon-caramel"
@@ -243,7 +243,7 @@ export function AuditPanel() {
               } disabled:cursor-not-allowed disabled:opacity-40`}
             >
               <User className="h-3.5 w-3.5" />
-              Aktivitas saya
+              My activity
               {address && (
                 <span className="rounded-full bg-neon-caramel/20 px-1.5 py-0.5 text-[10px] font-semibold text-neon-caramel">
                   {mineCount}
@@ -252,7 +252,7 @@ export function AuditPanel() {
             </button>
             <button
               onClick={() => setScope("all")}
-              title="Semua event di chain"
+              title="Every event on the chain"
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition ${
                 scope === "all"
                   ? "bg-neon-caramel/15 text-neon-caramel"
@@ -260,7 +260,7 @@ export function AuditPanel() {
               }`}
             >
               <Globe className="h-3.5 w-3.5" />
-              Semua jaringan
+              All network
               <span className="rounded-full bg-stone-900/5 px-1.5 py-0.5 text-[10px] font-semibold text-[#7d6a52]">
                 {rows.length}
               </span>
@@ -322,9 +322,9 @@ export function AuditPanel() {
             </p>
             <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-[#77644d]">
               {scope === "mine" && !address
-                ? "Switch to “Semua jaringan” to browse the whole network trail, or connect your wallet to filter it down to your own payments, checks and sessions."
+                ? "Switch to “All network” to browse the whole network trail, or connect your wallet to filter it down to your own payments, checks and sessions."
                 : scope === "mine"
-                  ? "Try “Semua jaringan” to see every event on the chain — or make a payment, run a check, or register an identity with this wallet."
+                  ? "Try “All network” to see every event on the chain — or make a payment, run a check, or register an identity with this wallet."
                   : contractsConfigured
                     ? loading
                       ? "Scanning the chain for events…"
@@ -356,7 +356,7 @@ export function AuditPanel() {
       {visible.length > 0 && (
         <div className="mt-5 flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
           <p className="text-[11px] text-[#6b543a]">
-            Menampilkan {pageFrom}–{pageTo} dari {visible.length} event · Source: QDay Aevum RPC ·
+            Showing {pageFrom}–{pageTo} of {visible.length} events · Source: QDay Aevum RPC ·
             Contracts {shortAddr(GUARD_ADDRESS)} / {shortAddr(REGISTRY_ADDRESS)}
           </p>
           <div className="flex shrink-0 items-center gap-2">
@@ -365,17 +365,17 @@ export function AuditPanel() {
               disabled={pageSafe <= 1}
               className="inline-flex items-center gap-1 rounded-lg border border-stone-900/10 bg-stone-900/[0.03] px-3 py-2 text-xs font-medium text-[#6b543a] transition hover:border-neon-caramel/50 hover:text-neon-caramel disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <ChevronLeft className="h-3.5 w-3.5" /> Sebelumnya
+              <ChevronLeft className="h-3.5 w-3.5" /> Previous
             </button>
             <span className="px-1 text-xs text-[#77644d]">
-              Halaman {pageSafe} dari {totalPages}
+              Page {pageSafe} of {totalPages}
             </span>
             <button
               onClick={() => setPage(pageSafe + 1)}
               disabled={pageSafe >= totalPages}
               className="inline-flex items-center gap-1 rounded-lg border border-stone-900/10 bg-stone-900/[0.03] px-3 py-2 text-xs font-medium text-[#6b543a] transition hover:border-neon-caramel/50 hover:text-neon-caramel disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Berikutnya <ChevronRight className="h-3.5 w-3.5" />
+              Next <ChevronRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
